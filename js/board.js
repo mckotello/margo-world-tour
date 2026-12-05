@@ -7,6 +7,16 @@ import { fmt, nextId, ri } from "./util.js";
 
 const VECT = { up: [-1, 0], down: [1, 0], left: [0, -1], right: [0, 1] };
 
+function emojiSvg(em) {
+  const parts = [];
+  for (const ch of em) {
+    const cp = ch.codePointAt(0);
+    if (cp === 0xfe0f) continue;
+    parts.push(cp.toString(16));
+  }
+  return `https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/${parts.join("-")}.svg`;
+}
+
 export class Board {
   constructor(el, opts = {}) {
     this.el = el;
@@ -67,7 +77,27 @@ export class Board {
   content(t) {
     const [em, nm] = this.battle ? homeInfo(t.v) : tileInfo(t.v);
     t.el.dataset.v = t.v;
-    t.el.innerHTML = `<span class="em">${em}</span><span class="nm">${nm}</span><span class="val">${t.v}</span>`;
+    const icon = document.createElement("span");
+    icon.className = "em";
+    const img = document.createElement("img");
+    img.className = "glyph";
+    img.alt = "";
+    img.draggable = false;
+    img.src = emojiSvg(em);
+    img.addEventListener("error", () => {
+      const fallback = document.createElement("span");
+      fallback.className = "glyph";
+      fallback.textContent = em;
+      img.replaceWith(fallback);
+    }, { once: true });
+    icon.appendChild(img);
+    const name = document.createElement("span");
+    name.className = "nm";
+    name.textContent = nm;
+    const val = document.createElement("span");
+    val.className = "val";
+    val.textContent = String(t.v);
+    t.el.replaceChildren(icon, name, val);
   }
 
   addTile(r, c, v, spawn = true) {
