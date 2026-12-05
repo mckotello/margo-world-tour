@@ -113,18 +113,30 @@
 <div id="roomView">
   <div class="roomhead">
     <button class="iconbtn back" id="roomBack">← На кухню</button>
-    <h2>🚪 Зал кафе «У Марго»</h2>
+    <h2 id="roomHeadTitle">🚪 Уголок Марго</h2>
     <div class="pill gold">💰 <span id="roomCoins">0</span></div>
   </div>
   <div class="roomgrid">
     <div>
-      <div class="scene" id="scene">
+      <div class="scene" id="scene" data-tier="0">
+        <div class="sign"><b id="roomSign">Уголок Марго</b><small id="roomSignSub">только что открылись</small></div>
+        <div class="lamp bulb"></div>
+        <div class="lamp chandelier"></div>
         <div class="win w1"></div><div class="win w2"></div><div class="win w3"></div>
+        <div class="plant p1"></div><div class="plant p2"></div>
         <div class="floor"></div>
-        <div class="counter">👩‍🍳<span>☕</span><span>🍦</span><span id="sceneCase">🍰</span><span class="reg" id="sceneReg">🧾</span></div>
+        <div class="rug"></div>
+        <div class="counter">
+          <span class="chef">👩‍🍳</span>
+          <span class="gear bread" id="sceneBread">🍞</span>
+          <span class="gear coffee" id="sceneCoffee" hidden>☕</span>
+          <span class="gear case" id="sceneCase" hidden>🍦</span>
+          <span class="reg" id="sceneReg">📓</span>
+        </div>
         <div class="steam">♨️</div>
         <div class="tables" id="roomTables"></div>
       </div>
+      <p class="roomstage" id="roomStage">Уголок Марго · вид зала 0/4</p>
       <div class="roomstats">
         <div class="box"><small>Столиков</small><b id="rsTables">0</b></div>
         <div class="box"><small>Касса</small><b id="rsReg">0</b></div>
@@ -132,7 +144,7 @@
         <div class="box"><small>Чаевые</small><b id="rsTips">0</b></div>
       </div>
       <button class="collect" id="collectTips">🧾 Собрать выручку с кассы</button>
-      <p class="hint">Гости садятся за столики сами. Касса умножает доход всех столов, кофемашина и витрина добавляют выручку. Чаевые копятся, пока зал открыт, и ждут сбора.</p>
+      <p class="hint" id="roomHint">Пока это маленький уголок: один столик и тетрадка вместо кассы. Столики, кофемашина, витрина и касса постепенно превращают его в ресторан.</p>
     </div>
     <aside style="display:block;position:static;max-height:none">
       <div class="panel"><h2>🛒 Обустройство зала</h2><div id="roomShop"></div></div>
