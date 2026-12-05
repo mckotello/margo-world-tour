@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Пекарня 2048 — Мировой тур шефа Марго</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-tab="bakery">
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<canvas id="fx"></canvas>
+
+<header>
+  <div class="logo">
+    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <rect x="8" y="19" width="32" height="10" rx="5" fill="url(#gp)"/>
+      <rect x="2" y="21" width="8" height="6" rx="3" fill="#c9930a"/><rect x="38" y="21" width="8" height="6" rx="3" fill="#c9930a"/>
+      <path d="M16 12c0-3 3-3 3-6M24 12c0-3 3-3 3-6M32 12c0-3 3-3 3-6" stroke="#fff3dc" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+      <defs><linearGradient id="gp" x1="8" y1="19" x2="40" y2="29"><stop stop-color="#ffe08a"/><stop offset="1" stop-color="#e0a92e"/></linearGradient></defs>
+    </svg>
+    <div><h1>ПЕКАРНЯ 2048</h1><small>мировой тур шефа Марго</small></div>
+  </div>
+  <div class="pill dream" id="dreamBadge">💤 СОН <span id="dreamBadgeTime">15:00</span></div>
+  <div class="pill gold" id="coinPill">💰 <span id="coins">0</span></div>
+  <div class="pill tro">🏆 <span id="trophies">0</span></div>
+  <button class="iconbtn room" id="roomBtn" title="Зал кафе">🚪 Кафе</button>
+  <button class="iconbtn" id="soundBtn" title="Звук">🔊</button>
+  <button class="iconbtn" id="restartBtn" title="Новая кухня">🔄</button>
+</header>
+
+<div id="app">
+<div class="layout">
+<aside id="left">
+  <div class="panel">
+    <h2>👩‍🍳 Шеф Марго <span class="sub" id="mergeCount"></span></h2>
+    <div class="hero">
+      <div class="avatar">👩‍🍳<span class="badge apron" id="bApron">🧷</span><span class="badge gloves" id="bGloves">🧤</span><span class="badge hat" id="bHat">⭐</span><span class="badge pin" id="bPin">🥇</span></div>
+      <div class="info"><b>Марго Сладкова</b><span id="heroTitle" class="title-tag">Подмастерье</span><span style="display:block;margin-top:6px" id="gearBonus"></span></div>
+    </div>
+    <div class="wardrobe" id="wardrobe"></div>
+  </div>
+  <div class="panel">
+    <h2>🏗️ Постройки</h2>
+    <div id="buildings"></div>
+    <button class="linkbtn" id="roomLink">🚪 Зал кафе: столики и касса <span class="ar">→</span></button>
+  </div>
+  <div class="panel"><h2>🤖 Боты-помощники</h2><div id="bots"></div></div>
+  <div class="panel">
+    <h2>📺 Реклама за награды <span class="sub">симуляция</span></h2>
+    <button class="adbtn" id="adTable"><span class="em">🪑</span><span>Ролик 5 сек → <b>+1 столик</b><small style="display:block;color:var(--cream-dim)" id="adTableCd"></small></span></button>
+    <button class="adbtn" id="adCake"><span class="em">🍰</span><span>Ролик 15 сек → <b>готовый торт (128)</b><small style="display:block;color:var(--cream-dim)" id="adCakeCd"></small></span></button>
+  </div>
+</aside>
+
+<section id="center">
+  <div class="citybanner">
+    <span class="em" id="cityEm">🏠</span>
+    <div><b id="cityName">Домашняя пекарня</b><span id="cityDesc">здесь всё началось</span></div>
+    <span class="mult" id="cityMult">×1.0 💰</span>
+  </div>
+  <div class="scorebar">
+    <div class="scorebox"><small>Счёт</small><b id="score">0</b></div>
+    <div class="scorebox"><small>Рекорд</small><b id="best">0</b></div>
+    <div class="scorebox"><small>Доход/сек</small><b id="income">0</b><span class="boost" id="boostChip"></span></div>
+  </div>
+  <div class="boardwrap" id="boardWrap"><div class="board" id="board" aria-label="Игровое поле"></div></div>
+  <p class="hint" id="hintLine"></p>
+  <div class="oven">
+    <button class="tapbtn" id="tapBtn"><div class="fill" id="ovenFill"></div><span>🔥 ПЕЧЬ — ТАПАЙ!<small id="ovenInfo"></small></span></button>
+    <button class="sellbtn" id="sellBest"><span class="em">💰</span>Продать старшее</button>
+  </div>
+  <div class="tapstats">
+    <div class="row"><span>Тапов всего:</span><b id="tapCount">0</b><span class="tag" id="tapLvl">Уровень 1</span><span id="tapNext"></span></div>
+    <div class="tapbar"><i id="tapBar"></i></div>
+    <div class="chargeline" id="chargeLine"></div>
+  </div>
+</section>
+
+<aside id="right">
+  <div class="panel">
+    <h2>🎡 Колесо фортуны <span class="sub" id="wheelSub">раз в сутки</span></h2>
+    <div class="wheelwrap"><div class="ptr"></div><div id="wheelRot"><svg id="wheelSvg" viewBox="0 0 220 220"></svg></div></div>
+    <button class="spinbtn" id="spinBtn">Крутить</button>
+    <div class="wheelnote" id="wheelNote"></div>
+  </div>
+  <div class="panel">
+    <h2>💤 Режим «СОН»</h2>
+    <div class="dreamstat" id="dreamStatus"></div>
+    <div class="tokenrow" id="dreamTokens"></div>
+    <div class="dreamrow" id="dreamBuy"></div>
+    <button class="wake" id="wakeBtn" style="display:none">⏰ Проснуться и конвертировать</button>
+  </div>
+  <div class="panel">
+    <h2>🏅 Рейтинг пекарей <span class="sub">игровое время</span></h2>
+    <div class="lbtabs"><button id="lbDay" class="on">День · 10 мин</button><button id="lbWeek">Неделя · 60 мин</button></div>
+    <div class="lbtimer" id="lbTimer"></div><div id="lbRows"></div>
+    <div class="lbreward">1-е место дня → <b>🥇 Золотая скалка</b> + 500💰<br>1-е место недели → <b>2000💰 + 🏆</b></div>
+  </div>
+  <div class="panel battlecard"><h2>⚔️ Битвы шефов</h2><div id="battleBody"></div></div>
+  <div class="panel">
+    <h2>🗺️ Мировой тур <span class="sub" id="cityCount"></span></h2>
+    <div class="filters" id="cityFilters"></div>
+    <div class="citylist" id="cities"></div>
+  </div>
+</aside>
+</div>
+<footer>Пекарня 2048 · прогресс сохраняется в браузере · <button id="fullReset">полный сброс</button></footer>
+</div>
+
+<!-- ================= ROOM ================= -->
+<div id="roomView">
+  <div class="roomhead">
+    <button class="iconbtn back" id="roomBack">← На кухню</button>
+    <h2>🚪 Зал кафе «У Марго»</h2>
+    <div class="pill gold">💰 <span id="roomCoins">0</span></div>
+  </div>
+  <div class="roomgrid">
+    <div>
+      <div class="scene" id="scene">
+        <div class="win w1"></div><div class="win w2"></div><div class="win w3"></div>
+        <div class="floor"></div>
+        <div class="counter">👩‍🍳<span>☕</span><span>🍦</span><span id="sceneCase">🍰</span><span class="reg" id="sceneReg">🧾</span></div>
+        <div class="steam">♨️</div>
+        <div class="tables" id="roomTables"></div>
+      </div>
+      <div class="roomstats">
+        <div class="box"><small>Столиков</small><b id="rsTables">0</b></div>
+        <div class="box"><small>Касса</small><b id="rsReg">0</b></div>
+        <div class="box"><small>Доход/сек</small><b id="rsIncome">0</b></div>
+        <div class="box"><small>Чаевые</small><b id="rsTips">0</b></div>
+      </div>
+      <button class="collect" id="collectTips">🧾 Собрать выручку с кассы</button>
+      <p class="hint">Гости садятся за столики сами. Касса умножает доход всех столов, кофемашина и витрина добавляют выручку. Чаевые копятся, пока зал открыт, и ждут сбора.</p>
+    </div>
+    <aside style="display:block;position:static;max-height:none">
+      <div class="panel"><h2>🛒 Обустройство зала</h2><div id="roomShop"></div></div>
+      <div class="panel"><h2>📖 Журнал зала</h2><div class="dreamstat" id="roomLog"></div></div>
+    </aside>
+  </div>
+</div>
+
+<nav id="tabs"><div class="row">
+  <button data-tab="bakery" class="on">🍞 Пекарня</button><button data-tab="shop">🛒 Магазин</button><button data-tab="world">🌍 Мир</button>
+</div></nav>
+
+<div class="modal" id="winModal"><div class="mbox"><span class="big">🥈</span><h3>Серебряный слиток!</h3>
+  <p>2048 + 2048 — кухня вышла на новый уровень.<br><b style="color:var(--gold)">Битвы шефов открыты!</b></p>
+  <button class="mbtn" id="winContinue">Продолжить тур</button></div></div>
+
+<div class="modal" id="overModal"><div class="mbox"><span class="big">🧯</span><h3>Кухня закрыта!</h3>
+  <p>Доска забита, пар для слияния нет.<br>Счёт: <b style="color:var(--gold)" id="overScore">0</b><br>Монеты, постройки и города сохраняются.</p>
+  <button class="mbtn" id="overRestart">🔄 Новая кухня</button></div></div>
+
+<div class="modal" id="confirmModal"><div class="mbox"><span class="big" id="confirmEm">🔄</span><h3 id="confirmTitle"></h3><p id="confirmText"></p>
+  <button class="mbtn" id="confirmYes">Да</button><button class="mbtn ghost" id="confirmNo">Отмена</button></div></div>
+
+<div class="modal" id="battleModal"><div class="mbox"><button class="mclose" id="battleClose">✕</button>
+  <h3 style="font-size:16px">⚔️ Битва шефов</h3>
+  <div class="bhead"><span>Цель: <span class="tgt" id="bTarget"></span></span><span class="t" id="bTimer">90</span><span>Приз: <span style="color:var(--gold)" id="bReward"></span></span></div>
+  <div class="board" id="battleBoard"></div>
+  <div class="bresult" id="bResult"><span class="big" id="bResultEm">🏆</span><h3 id="bResultTitle"></h3><p id="bResultText"></p><button class="mbtn" id="bResultBtn">Забрать</button></div>
+  <p style="margin-top:12px;font-size:11px" id="bHint">Свайпай по маленькой доске. Успевай!</p></div></div>
+
+<div class="modal" id="adModal"><div class="mbox"><button class="mclose" id="adClose">✕</button>
+  <h3 style="font-size:15px">📺 Рекламный ролик</h3>
+  <div class="adstage"><span class="em" id="adEm">🧁</span><b id="adSlogan"></b><small>демо-реклама · без реальных показов</small></div>
+  <div class="adcount" id="adCount">5</div><button class="mbtn" id="adClaim" disabled>Смотрим…</button></div></div>
+
+<div class="modal" id="dreamModal"><div class="mbox"><span class="big">🌙</span><h3>Сон закончился</h3>
+  <p id="dreamText"></p><button class="mbtn" id="dreamConvert">💱 Конвертировать в мир</button></div></div>
+
+<div class="modal" id="prizeModal"><div class="mbox"><span class="big" id="prizeEm">🎁</span><h3 id="prizeTitle"></h3><p id="prizeText"></p>
+  <button class="mbtn" id="prizeOk">Отлично!</button></div></div>
+
+<div id="toasts"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+import { SND } from "./audio.js";
+import { dreamOn, homeInfo, sellPrice, tileInfo } from "./economy.js";
+import { hooks } from "./hooks.js";
+import { S, save } from "./state.js";
+import { toast } from "./toast.js";
+import { fmt, nextId, ri } from "./util.js";
+
+const VECT = { up: [-1, 0], down: [1, 0], left: [0, -1], right: [0, 1] };
+
+export class Board {
+  constructor(el, opts = {}) {
+    this.el = el;
+    this.opts = opts;
+    this.battle = !!opts.battle;
+    this.gap = 10;
+    this.grid = Array.from({ length: 4 }, () => Array(4).fill(null));
+    this.tiles = [];
+    this.score = 0;
+    this.over = false;
+    this.animating = false;
+    el.innerHTML = "";
+    const bg = document.createElement("div");
+    bg.className = "bgcells";
+    for (let i = 0; i < 16; i++) bg.appendChild(document.createElement("div"));
+    this.layer = document.createElement("div");
+    this.layer.className = "tiles";
+    el.appendChild(bg);
+    el.appendChild(this.layer);
+    this.bindPointer();
+    if (opts.values) {
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          const v = opts.values[r] && opts.values[r][c];
+          if (v) this.addTile(r, c, v, false);
+        }
+      }
+    } else {
+      this.spawn();
+      this.spawn();
+    }
+    this.resize();
+  }
+
+  values() {
+    return this.grid.map((r) => r.map((t) => (t ? t.v : 0)));
+  }
+
+  cell() {
+    return (this.el.clientWidth - this.gap * 5) / 4;
+  }
+
+  place(t) {
+    const s = this.cell();
+    if (s <= 0) return;
+    t.el.style.width = s + "px";
+    t.el.style.height = s + "px";
+    t.el.style.transform = `translate(${this.gap + t.c * (s + this.gap)}px,${this.gap + t.r * (s + this.gap)}px)`;
+  }
+
+  resize() {
+    this.layer.classList.add("noanim");
+    this.tiles.forEach((t) => this.place(t));
+    void this.layer.offsetWidth;
+    this.layer.classList.remove("noanim");
+  }
+
+  content(t) {
+    const [em, nm] = this.battle ? homeInfo(t.v) : tileInfo(t.v);
+    t.el.dataset.v = t.v;
+    t.el.innerHTML = `<span class="em">${em}</span><span class="nm">${nm}</span><span class="val">${t.v}</span>`;
+  }
+
+  addTile(r, c, v, spawn = true) {
+    const el = document.createElement("div");
+    el.className = "tile" + (spawn ? " spawn" : "");
+    const t = { id: nextId(), v, r, c, el, merged: false, dead: false };
+    this.content(t);
+    this.layer.appendChild(el);
+    this.grid[r][c] = t;
+    this.tiles.push(t);
+    this.place(t);
+    if (spawn) setTimeout(() => el.classList.remove("spawn"), 220);
+    return t;
+  }
+
+  empties() {
+    const e = [];
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 4; c++) if (!this.grid[r][c]) e.push([r, c]);
+    }
+    return e;
+  }
+
+  spawn(base) {
+    const e = this.empties();
+    if (!e.length) return null;
+    const [r, c] = e[ri(0, e.length - 1)];
+    let v = base;
+    if (!v) {
+      const b = this.battle ? 2 : (dreamOn() ? 64 : (S.buildings.oven >= 5 ? 16 : S.buildings.oven >= 3 ? 8 : 2));
+      v = Math.random() < 0.9 ? b : b * 2;
+    }
+    return this.addTile(r, c, v);
+  }
+
+  finishMerge(into, from) {
+    if (from) {
+      from.el.remove();
+      this.tiles = this.tiles.filter((t) => t !== from);
+    }
+    into.v *= 2;
+    into.merged = false;
+    this.content(into);
+    into.el.style.zIndex = "";
+    into.el.classList.remove("pop");
+    void into.el.offsetWidth;
+    into.el.classList.add("pop");
+    this.score += into.v;
+    if (this.opts.onMerge) this.opts.onMerge(into.v, into.el);
+    if (this.opts.onGain) this.opts.onGain(into.v);
+  }
+
+  move(dir) {
+    if (this.animating || this.over) return false;
+    const [dr, dc] = VECT[dir];
+    const rows = [0, 1, 2, 3];
+    const cols = [0, 1, 2, 3];
+    if (dr === 1) rows.reverse();
+    if (dc === 1) cols.reverse();
+    this.tiles.forEach((t) => { t.merged = false; });
+    let moved = false;
+    const merges = [];
+    for (const r of rows) {
+      for (const c of cols) {
+        const t = this.grid[r][c];
+        if (!t) continue;
+        let nr = r;
+        let nc = c;
+        let into = null;
+        while (true) {
+          const tr = nr + dr;
+          const tc = nc + dc;
+          if (tr < 0 || tr > 3 || tc < 0 || tc > 3) break;
+          const o = this.grid[tr][tc];
+          if (!o) { nr = tr; nc = tc; continue; }
+          if (o.v === t.v && !o.merged) { nr = tr; nc = tc; into = o; }
+          break;
+        }
+        if (nr === r && nc === c) continue;
+        moved = true;
+        this.grid[r][c] = null;
+        t.r = nr;
+        t.c = nc;
+        if (into) {
+          into.merged = true;
+          t.dead = true;
+          t.el.style.zIndex = 6;
+          merges.push({ from: t, into });
+        } else this.grid[nr][nc] = t;
+      }
+    }
+    if (!moved) return false;
+    this.animating = true;
+    this.tiles.forEach((t) => this.place(t));
+    setTimeout(() => {
+      for (const m of merges) this.finishMerge(m.into, m.from);
+      this.tiles.forEach((t) => { t.merged = false; });
+      this.spawn();
+      this.animating = false;
+      if (this.checkOver()) {
+        this.over = true;
+        if (this.opts.onOver) this.opts.onOver();
+      }
+      if (this.opts.onAfter) this.opts.onAfter();
+    }, 135);
+    return true;
+  }
+
+  autoMerge() {
+    if (this.animating || this.over) return false;
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 4; c++) {
+        const a = this.grid[r][c];
+        if (!a) continue;
+        for (const [dr, dc] of [[0, 1], [1, 0]]) {
+          const rr = r + dr;
+          const cc = c + dc;
+          if (rr > 3 || cc > 3) continue;
+          const b = this.grid[rr][cc];
+          if (b && b.v === a.v) {
+            this.animating = true;
+            this.grid[rr][cc] = null;
+            b.dead = true;
+            b.el.style.zIndex = 6;
+            b.r = r;
+            b.c = c;
+            this.place(b);
+            setTimeout(() => {
+              this.finishMerge(a, b);
+              this.animating = false;
+              if (this.checkOver()) {
+                this.over = true;
+                if (this.opts.onOver) this.opts.onOver();
+              }
+              if (this.opts.onAfter) this.opts.onAfter();
+            }, 140);
+            return true;
+          }
+        }
+      }
+    }
+    return false;
+  }
+
+  checkOver() {
+    if (this.empties().length) return false;
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 4; c++) {
+        const v = this.grid[r][c].v;
+        if (r < 3 && this.grid[r + 1][c].v === v) return false;
+        if (c < 3 && this.grid[r][c + 1].v === v) return false;
+      }
+    }
+    return true;
+  }
+
+  sellTile(t) {
+    if (this.battle || this.animating || this.over || t.dead) return;
+    if (t.v < 128) {
+      toast("Продаются блюда от <b>128</b> 🍰");
+      SND.err();
+      return;
+    }
+    const p = sellPrice(t.v);
+    this.grid[t.r][t.c] = null;
+    this.tiles = this.tiles.filter((x) => x !== t);
+    t.el.classList.add("sellout");
+    const el = t.el;
+    setTimeout(() => el.remove(), 230);
+    S.cakesSold++;
+    gainSafe(p, el);
+    SND.sell();
+    toast(`Продано ${tileInfo(t.v)[0]} <b>+${fmt(p)}💰</b>`, "gold");
+    if (!S.wheelUnlocked) hooks.unlockWheel();
+    hooks.updateAfford();
+    save();
+  }
+
+  reset() {
+    this.tiles.forEach((t) => t.el.remove());
+    this.tiles = [];
+    this.grid = Array.from({ length: 4 }, () => Array(4).fill(null));
+    this.score = 0;
+    this.over = false;
+    this.animating = false;
+    this.spawn();
+    this.spawn();
+  }
+
+  bindPointer() {
+    let st = null;
+    let lp = null;
+    const last = { id: 0, t: 0 };
+    const el = this.el;
+    el.addEventListener("pointerdown", (e) => {
+      hooks.audio();
+      try { el.setPointerCapture(e.pointerId); } catch (err) { /* не поймали указатель */ }
+      const te = e.target.closest(".tile");
+      st = { x: e.clientX, y: e.clientY, tile: te ? this.tiles.find((t) => t.el === te) : null, moved: false };
+      if (st.tile && !this.battle && st.tile.v >= 128) {
+        lp = setTimeout(() => {
+          if (st && !st.moved) { this.sellTile(st.tile); st = null; }
+        }, 560);
+      }
+    });
+    el.addEventListener("pointermove", (e) => {
+      if (!st) return;
+      if (Math.hypot(e.clientX - st.x, e.clientY - st.y) > 12) {
+        st.moved = true;
+        clearTimeout(lp);
+      }
+    });
+    el.addEventListener("pointerup", (e) => {
+      clearTimeout(lp);
+      if (!st) return;
+      const dx = e.clientX - st.x;
+      const dy = e.clientY - st.y;
+      if (Math.hypot(dx, dy) > 24) {
+        this.move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up"));
+      } else if (st.tile && !st.moved) {
+        const now = Date.now();
+        if (last.id === st.tile.id && now - last.t < 330) {
+          this.sellTile(st.tile);
+          last.id = 0;
+          last.t = 0;
+        } else {
+          last.id = st.tile.id;
+          last.t = now;
+          if (!this.battle) {
+            const [em, nm] = tileInfo(st.tile.v);
+            toast(`${em} <b>${nm}</b> · ${st.tile.v}${st.tile.v >= 128 ? ` · продажа <b>${fmt(sellPrice(st.tile.v))}💰</b>` : ""}`);
+          }
+        }
+      }
+      st = null;
+    });
+    el.addEventListener("pointercancel", () => { clearTimeout(lp); st = null; });
+  }
+}
+
+function gainSafe(n, el) {
+  hooks.gainCoins(n, el);
+}
+
+export function simMove(vals, dir) {
+  const g = vals.map((r) => r.slice());
+  let moved = false;
+  let gain = 0;
+  for (let i = 0; i < 4; i++) {
+    let line;
+    let write;
+    if (dir === "left") {
+      line = g[i].slice();
+      write = (a) => { g[i] = a; };
+    } else if (dir === "right") {
+      line = g[i].slice().reverse();
+      write = (a) => { g[i] = a.slice().reverse(); };
+    } else if (dir === "up") {
+      line = [0, 1, 2, 3].map((r) => g[r][i]);
+      write = (a) => a.forEach((v, r) => { g[r][i] = v; });
+    } else {
+      line = [3, 2, 1, 0].map((r) => g[r][i]);
+      write = (a) => a.forEach((v, k) => { g[3 - k][i] = v; });
+    }
+    const nz = line.filter((v) => v);
+    const out = [];
+    for (let k = 0; k < nz.length; k++) {
+      if (nz[k] === nz[k + 1]) { out.push(nz[k] * 2); gain += nz[k] * 2; k++; }
+      else out.push(nz[k]);
+    }
+    while (out.length < 4) out.push(0);
+    if (out.some((v, k) => v !== line[k])) moved = true;
+    write(out);
+  }
+  let empt = 0;
+  g.forEach((r) => r.forEach((v) => { if (!v) empt++; }));
+  const mx = Math.max(...g.flat());
+  const corner = Math.max(g[0][0], g[0][3], g[3][0], g[3][3]);
+  return { moved, score: gain * 2 + empt * 30 + (corner === mx ? 40 : 0) };
+}
