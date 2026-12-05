@@ -55,6 +55,7 @@ export function onMainGain(g) {
   S.best = Math.max(S.best, S.score);
   S.dayScore += g;
   S.weekScore += g;
+  if (hooks.scoreCup) hooks.scoreCup(g);
   $("#score").textContent = fmt(S.score);
   $("#best").textContent = fmt(S.best);
   hooks.renderLB();

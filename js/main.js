@@ -9,6 +9,7 @@ import { hooks } from "./hooks.js";
 import { initHud, onMainGain, onMainMerge, renderCoins, renderHero, renderOven, renderTapStats, showOver } from "./hud.js";
 import { initInput } from "./input.js";
 import { initLeaderboard, renderLB } from "./leaderboard.js";
+import { initLounge, renderLounge } from "./lounge.js";
 import { startLoop } from "./loop.js";
 import { initModals } from "./modals.js";
 import { initDream, endDream, renderDream } from "./dream.js";
@@ -32,6 +33,7 @@ function renderAll() {
   renderWheel();
   renderDream();
   renderRoom();
+  renderLounge();
   updateAfford();
 }
 
@@ -58,6 +60,7 @@ initAds();
 initModals();
 initInput();
 initWorldMap();
+initLounge();
 
 buildWheel();
 buildShops();

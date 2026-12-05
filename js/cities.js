@@ -88,6 +88,7 @@ export function travel(i) {
   toast(`${city().em} Переезд: <b>${city().name}</b>! Кухня обновлена`, "gold");
   logRoom("Переезд в " + city().name);
   if (hooks.renderMap) hooks.renderMap();
+  if (hooks.onTravel) hooks.onTravel();
   save();
 }
 

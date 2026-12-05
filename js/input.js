@@ -13,7 +13,9 @@ const MODALS = ["#winModal", "#overModal", "#confirmModal", "#adModal", "#dreamM
 
 export function initInput() {
   addEventListener("keydown", (e) => {
+    const typing = document.activeElement && (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "TEXTAREA");
     if (e.key === "Escape") {
+      if (typing) { document.activeElement.blur(); return; }
       if ($("#adModal").classList.contains("show")) hooks.closeAd(false);
       else if ($("#confirmModal").classList.contains("show")) $("#confirmNo").click();
       else if ($("#winModal").classList.contains("show")) $("#winContinue").click();
@@ -23,6 +25,7 @@ export function initInput() {
       else if (document.body.classList.contains("room")) hooks.closeRoom();
       return;
     }
+    if (typing) return;
     if (e.code === "Space" && !document.body.classList.contains("room") && !document.body.classList.contains("atlas")) {
       const modal = ["#winModal", "#overModal", "#confirmModal", "#adModal", "#battleModal", "#dreamModal", "#prizeModal"]
         .some((s) => $(s).classList.contains("show"));

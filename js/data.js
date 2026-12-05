@@ -46,6 +46,23 @@ export const CITIES = [
   { id: "del", em: "🕌", name: "Дели", reg: "Азия", desc: "карри, наан и масала-чай", mult: 5.2, cost: 185000, chain: chain("🍚|Рис,🧅|Лук,🍛|Карри,🫓|Наан,🍗|Тандури,🍵|Масала,🍮|Гулаб-джамун,🪔|Дивали,🐘|Фестиваль,🕌|Тадж-пир") },
 ];
 
+export const COUNTRIES = [
+  { id: "ru", name: "Россия", em: "🪆", cities: ["msk", "spb"] },
+  { id: "fr", name: "Франция", em: "🗼", cities: ["par"] },
+  { id: "it", name: "Италия", em: "🏛️", cities: ["rom"] },
+  { id: "de", name: "Германия", em: "🥨", cities: ["ber"] },
+  { id: "es", name: "Испания", em: "🥘", cities: ["bcn"] },
+  { id: "uk", name: "Британия", em: "👑", cities: ["lon"] },
+  { id: "gr", name: "Греция", em: "🫒", cities: ["ath"] },
+  { id: "pl", name: "Польша", em: "🥟", cities: ["waw"] },
+  { id: "nl", name: "Нидерланды", em: "🌷", cities: ["ams"] },
+  { id: "us", name: "США", em: "🗽", cities: ["ca", "tx", "fl", "ny", "il", "pa", "oh", "ga", "mi", "wa"] },
+  { id: "cn", name: "Китай", em: "🏮", cities: ["pek", "sha"] },
+  { id: "jp", name: "Япония", em: "🏯", cities: ["tok"] },
+  { id: "kr", name: "Корея", em: "🎤", cities: ["sel"] },
+  { id: "in", name: "Индия", em: "🕌", cities: ["del"] },
+];
+
 export const REGIONS = ["Все", "Россия", "Европа", "США", "Азия"];
 export const RIVALS = ["Бабушка Роза", "Шеф Марсель", "Don Carlo", "Юки-сан", "Бруно", "Тётя Зина", "Гордон Р."];
 

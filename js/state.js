@@ -27,6 +27,7 @@ export function createState() {
     rivalsDay: RIVALS.map(() => ri(300, 4200)),
     rivalsWeek: RIVALS.map(() => ri(2000, 26000)),
     adCd: { table: 0, cake: 0 }, sound: true, lastSeen: Date.now(), board: null,
+    chat: [], cup: null,
   };
 }
 
@@ -45,6 +46,8 @@ try {
     S.discovered = p.discovered || {};
     if (!Array.isArray(S.unlocked)) S.unlocked = [0];
     if (!Array.isArray(S.roomLog)) S.roomLog = [];
+    if (!Array.isArray(S.chat)) S.chat = [];
+    if (!S.cup || typeof S.cup.scores !== "object") S.cup = null;
   }
 } catch (e) { /* битое сохранение — стартуем заново */ }
 

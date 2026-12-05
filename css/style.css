@@ -482,4 +482,22 @@ footer button{background:none;border:none;color:var(--danger);font-size:11px;cur
 .spotcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:12px}
 .spotcard b{display:block;margin-bottom:4px}
 .spotcard p{margin:0 0 6px}
+.chatlog{height:200px;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:4px 2px}
+.chatmsg{font-size:13px;line-height:1.35;color:var(--cream)}
+.chatmsg .who{font-weight:700;color:var(--mint)}
+.chatmsg.me .who{color:var(--gold)}
+.chatmsg.sys{color:var(--cream-dim);font-style:italic}
+.chatrow{display:flex;gap:8px;margin-top:8px}
+.chatrow input{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--cream);font-family:'Rubik';font-size:16px}
+.chatrow button{width:46px;border:none;border-radius:12px;cursor:pointer;font-size:18px;background:linear-gradient(135deg,var(--gold),var(--caramel));color:#2a1005}
+.cupchips,.cupdur{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.2);color:var(--cream-dim);font-family:'Rubik';font-weight:700;font-size:12px;cursor:pointer}
+.chip.on{color:#2a1005;background:linear-gradient(135deg,var(--gold),var(--caramel));border-color:transparent}
+.cuprow{margin-bottom:8px;font-size:13px}
+.cuprow span{font-weight:700}
+.cuprow b{float:right;color:var(--gold)}
+.cuprow.me span{color:var(--gold)}
+.cupbar{clear:both;height:8px;margin-top:4px;border-radius:99px;background:rgba(0,0,0,.35);overflow:hidden}
+.cupbar i{display:block;height:100%;background:linear-gradient(90deg,var(--caramel),var(--gold))}
+#cupPanel .collect{margin-top:8px}
 @media (prefers-reduced-motion:reduce){.blob,.adstage .em,.tbl .guest{animation:none}.boardwrap.shake{animation:none}#wheelRot{transition-duration:1.2s}}

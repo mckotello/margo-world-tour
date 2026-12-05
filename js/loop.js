@@ -64,6 +64,7 @@ export function startLoop() {
     const now = Date.now();
     if (now >= S.dayEnd) settlePeriod("day");
     if (now >= S.weekEnd) settlePeriod("week");
+    if (hooks.tickLounge) hooks.tickLounge();
     renderLB();
     if (S.dream.active) {
       if (now >= S.dream.end) hooks.endDream();
