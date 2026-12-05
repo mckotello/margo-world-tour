@@ -26,6 +26,7 @@
   <div class="pill gold" id="coinPill">💰 <span id="coins">0</span></div>
   <div class="pill tro">🏆 <span id="trophies">0</span></div>
   <button class="iconbtn room" id="roomBtn" title="Зал кафе">🚪 Кафе</button>
+  <button class="iconbtn" id="mapBtn" title="Карта мира">🗺️ Мир</button>
   <button class="iconbtn" id="soundBtn" title="Звук">🔊</button>
   <button class="iconbtn" id="restartBtn" title="Новая кухня">🔄</button>
 </header>
@@ -101,12 +102,41 @@
   <div class="panel battlecard"><h2>⚔️ Битвы шефов</h2><div id="battleBody"></div></div>
   <div class="panel">
     <h2>🗺️ Мировой тур <span class="sub" id="cityCount"></span></h2>
+    <button class="linkbtn" id="mapLink">🗺️ Карта мира: столицы и города <span class="ar">→</span></button>
     <div class="filters" id="cityFilters"></div>
     <div class="citylist" id="cities"></div>
   </div>
 </aside>
 </div>
 <footer>Пекарня 2048 · прогресс сохраняется в браузере · <button id="fullReset">полный сброс</button></footer>
+</div>
+
+<!-- ================= MAP ================= -->
+<div id="mapView">
+  <div class="roomhead">
+    <button class="iconbtn back" id="mapBack">← На кухню</button>
+    <h2 id="mapTitle">🗺️ Карта мира</h2>
+  </div>
+  <div id="worldPane">
+    <div class="atlaswrap">
+      <div class="atlas" id="worldMap">
+        <div class="land america"></div>
+        <div class="land europe"></div>
+        <div class="land asia"></div>
+        <div id="mapPins"></div>
+      </div>
+    </div>
+    <p class="hint">Тап по столице открывает карту города. Кафе, рестораны и меню пока одинаковые везде.</p>
+  </div>
+  <div id="cityPane" hidden>
+    <div class="citymap" id="cityStreets"></div>
+    <div class="spotcard" id="spotCard" hidden>
+      <b id="spotName"></b>
+      <p id="spotMenu"></p>
+      <p class="hint">Это заведение есть в каждом городе, и кормят здесь одним и тем же.</p>
+    </div>
+    <button class="collect" id="cityCook">Готовить в этом городе</button>
+  </div>
 </div>
 
 <!-- ================= ROOM ================= -->

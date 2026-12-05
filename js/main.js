@@ -17,6 +17,7 @@ import { buildShops, updateAfford } from "./shop.js";
 import { runtime, S, save } from "./state.js";
 import { toast } from "./toast.js";
 import { $, fmt } from "./util.js";
+import { initWorldMap } from "./worldmap.js";
 import { buildWheel, initWheel, renderWheel } from "./wheel.js";
 
 function renderAll() {
@@ -56,6 +57,7 @@ initRoom();
 initAds();
 initModals();
 initInput();
+initWorldMap();
 
 buildWheel();
 buildShops();

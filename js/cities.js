@@ -87,6 +87,7 @@ export function travel(i) {
   SND.win();
   toast(`${city().em} Переезд: <b>${city().name}</b>! Кухня обновлена`, "gold");
   logRoom("Переезд в " + city().name);
+  if (hooks.renderMap) hooks.renderMap();
   save();
 }
 

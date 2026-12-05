@@ -19,10 +19,11 @@ export function initInput() {
       else if ($("#winModal").classList.contains("show")) $("#winContinue").click();
       else if ($("#prizeModal").classList.contains("show")) $("#prizeOk").click();
       else if ($("#dreamModal").classList.contains("show")) $("#dreamConvert").click();
+      else if (document.body.classList.contains("atlas")) hooks.mapEscape();
       else if (document.body.classList.contains("room")) hooks.closeRoom();
       return;
     }
-    if (e.code === "Space" && !document.body.classList.contains("room")) {
+    if (e.code === "Space" && !document.body.classList.contains("room") && !document.body.classList.contains("atlas")) {
       const modal = ["#winModal", "#overModal", "#confirmModal", "#adModal", "#battleModal", "#dreamModal", "#prizeModal"]
         .some((s) => $(s).classList.contains("show"));
       if (!modal) { e.preventDefault(); hooks.tap(); }
@@ -34,7 +35,7 @@ export function initInput() {
     e.preventDefault();
     audio();
     if (runtime.battle && runtime.battleState && !runtime.battleState.ended) runtime.battle.move(dir);
-    else if (!$("#battleModal").classList.contains("show") && !document.body.classList.contains("room")) runtime.main.move(dir);
+    else if (!$("#battleModal").classList.contains("show") && !document.body.classList.contains("room") && !document.body.classList.contains("atlas")) runtime.main.move(dir);
   });
 
   document.querySelectorAll("#tabs button").forEach((b) => {

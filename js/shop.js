@@ -95,6 +95,7 @@ export function updateAfford() {
   hooks.renderDream();
   hooks.renderWheel();
   hooks.renderRoomStats();
+  if (hooks.renderMap) hooks.renderMap();
 }
 
 hooks.updateAfford = updateAfford;
