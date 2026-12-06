@@ -14,8 +14,11 @@ export function renderDream() {
   const tok = $("#dreamTokens");
   const buy = $("#dreamBuy");
   const wake = $("#wakeBtn");
+  const help = $("#dreamHelp");
+  if (help) help.innerHTML = `Во сне открыты все страны и постройки, печь выдаёт крупные блюда, доход ×5, продажа ×3. В реальный мир уходит <b>${DREAM_RATE * 100}%</b> заработка. Тап по подушке копится жетон на 15 минут.`;
   if (dreamOn()) {
-    st.innerHTML = `💤 <b>Сон активен</b>: ${mmss(S.dream.end - Date.now())}<br>Все страны и постройки открыты, доход ×5, продажа ×3, битвы бесплатны.<br>Заработано во сне: <b>${fmt(S.dream.earned)}💰</b> → в мир <b>${fmt(Math.floor(S.dream.earned * DREAM_RATE))}💰</b> (${DREAM_RATE * 100}%)`;
+    const conv = Math.floor(S.dream.earned * DREAM_RATE);
+    st.innerHTML = `Сон ещё <b>${mmss(S.dream.end - Date.now())}</b><br>заработано <b>${fmt(S.dream.earned)}💰</b> → в мир <b>${fmt(conv)}💰</b>`;
     wake.style.display = "";
     buy.style.display = "none";
     tok.style.display = "none";
@@ -25,7 +28,7 @@ export function renderDream() {
   wake.style.display = "none";
   buy.style.display = "";
   tok.style.display = "";
-  st.innerHTML = `Во сне вся карта открыта, все здания построены, печь выдаёт крупные блюда. Заработок конвертируется в мир по курсу <b>${DREAM_RATE * 100}%</b>.<br>Жетоны: <b>15м ×${S.dreamTokens.m15}</b> · <b>60м ×${S.dreamTokens.m60}</b>`;
+  st.innerHTML = `15 минут ×<b>${S.dreamTokens.m15}</b><br>60 минут ×<b>${S.dreamTokens.m60}</b>`;
   tok.innerHTML = "";
   [{ k: "m15", m: 15 }, { k: "m60", m: 60 }].forEach((t) => {
     const b = document.createElement("button");

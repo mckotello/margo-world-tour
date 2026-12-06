@@ -116,6 +116,7 @@ function showWorld() {
   $("#spotCard").hidden = true;
   $("#mapTitle").textContent = "🌐 Карта мира";
   $("#mapBack").textContent = "← На кухню";
+  resetMap();
   renderMap();
 }
 
@@ -198,8 +199,114 @@ export function mapEscape() {
   else closeAtlas();
 }
 
+const mapView = { z: 1, x: 0, y: 0 };
+let mapDrag = null;
+let mapPinch = 0;
+let swallowMapClick = false;
+
+function paintMap() {
+  const stage = $("#worldMap");
+  if (!stage) return;
+  stage.style.transform = `translate(${mapView.x}px,${mapView.y}px) scale(${mapView.z})`;
+}
+
+function clampMap() {
+  const vp = $("#atlasViewport");
+  if (!vp || !vp.clientWidth) return;
+  const w = vp.clientWidth;
+  const h = vp.clientHeight;
+  mapView.x = Math.min(0, Math.max(w - w * mapView.z, mapView.x));
+  mapView.y = Math.min(0, Math.max(h - h * mapView.z, mapView.y));
+}
+
+function zoomMap(cx, cy, next) {
+  next = Math.min(5, Math.max(1, next));
+  const k = next / mapView.z;
+  mapView.x = cx - (cx - mapView.x) * k;
+  mapView.y = cy - (cy - mapView.y) * k;
+  mapView.z = next;
+  clampMap();
+  paintMap();
+}
+
+function resetMap() {
+  mapView.z = 1;
+  mapView.x = 0;
+  mapView.y = 0;
+  paintMap();
+}
+
+function bindMapZoom() {
+  const vp = $("#atlasViewport");
+  if (!vp || vp.dataset.zoom) return;
+  vp.dataset.zoom = "1";
+  const pointers = new Map();
+  const dist = () => {
+    const [a, b] = [...pointers.values()];
+    return Math.hypot(a.x - b.x, a.y - b.y);
+  };
+  vp.addEventListener("pointerdown", (e) => {
+    if (e.target.closest(".zoombar")) return;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size >= 2) {
+      mapDrag = null;
+      mapPinch = dist();
+      return;
+    }
+    mapDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, ox: mapView.x, oy: mapView.y, moved: false };
+  });
+  vp.addEventListener("pointermove", (e) => {
+    const p = pointers.get(e.pointerId);
+    if (!p) return;
+    p.x = e.clientX;
+    p.y = e.clientY;
+    if (pointers.size >= 2 && mapPinch) {
+      const next = dist();
+      const rect = vp.getBoundingClientRect();
+      const [a, b] = [...pointers.values()];
+      zoomMap((a.x + b.x) / 2 - rect.left, (a.y + b.y) / 2 - rect.top, mapView.z * (next / mapPinch));
+      mapPinch = next;
+      return;
+    }
+    if (!mapDrag || mapDrag.id !== e.pointerId) return;
+    const dx = e.clientX - mapDrag.x;
+    const dy = e.clientY - mapDrag.y;
+    if (!mapDrag.moved && Math.hypot(dx, dy) < 8) return;
+    if (!mapDrag.moved) {
+      mapDrag.moved = true;
+      swallowMapClick = true;
+      try { vp.setPointerCapture(e.pointerId); } catch { /* synthetic pointers */ }
+    }
+    mapView.x = mapDrag.ox + dx;
+    mapView.y = mapDrag.oy + dy;
+    clampMap();
+    paintMap();
+  });
+  const up = (e) => {
+    pointers.delete(e.pointerId);
+    if (mapDrag && mapDrag.id === e.pointerId) mapDrag = null;
+    if (pointers.size < 2) mapPinch = 0;
+  };
+  vp.addEventListener("pointerup", up);
+  vp.addEventListener("pointercancel", up);
+  vp.addEventListener("click", (e) => {
+    if (!swallowMapClick) return;
+    swallowMapClick = false;
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
+  vp.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const rect = vp.getBoundingClientRect();
+    zoomMap(e.clientX - rect.left, e.clientY - rect.top, mapView.z * (e.deltaY < 0 ? 1.18 : 1 / 1.18));
+  }, { passive: false });
+  $("#mapZoomIn").onclick = () => zoomMap(vp.clientWidth / 2, vp.clientHeight / 2, mapView.z * 1.35);
+  $("#mapZoomOut").onclick = () => zoomMap(vp.clientWidth / 2, vp.clientHeight / 2, mapView.z / 1.35);
+}
+
 export function initWorldMap() {
   buildStreets();
+  bindMapZoom();
   $("#mapBtn").onclick = () => (document.body.classList.contains("atlas") ? closeAtlas() : openAtlas());
   $("#mapLink").onclick = openAtlas;
   $("#mapBack").onclick = mapEscape;

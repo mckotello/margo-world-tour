@@ -153,8 +153,20 @@ body.dream .board{background:linear-gradient(145deg,#241a4d,#1a1040)}
 .tiles.noanim .tile{transition:none}
 .tile .em{position:absolute;left:3px;right:3px;top:18px;bottom:15px;display:grid;place-items:center;border-radius:inherit}
 .tile .glyph{width:100%;height:100%;object-fit:contain;pointer-events:none;position:relative;z-index:1;
-  padding:2%;box-sizing:border-box;
+  padding:2%;box-sizing:border-box;transform-origin:50% 70%;
   filter:drop-shadow(1.4px 0 0 #1a0c06) drop-shadow(-1.4px 0 0 #1a0c06) drop-shadow(0 1.4px 0 #1a0c06) drop-shadow(0 -1.4px 0 #1a0c06)}
+.tile .glyph.life-hop{animation:lifeHop 1.35s ease-in-out infinite}
+.tile .glyph.life-sway{animation:lifeSway 1.8s ease-in-out infinite}
+.tile .glyph.life-steam{animation:lifeSteam 1.5s ease-in-out infinite}
+.tile .glyph.life-bob{animation:lifeBob 2.2s ease-in-out infinite}
+.tile .glyph.life-wobble{animation:lifeWobble 1.05s ease-in-out infinite}
+.tile .glyph.life-pulse{animation:lifePulse 1.6s ease-in-out infinite}
+@keyframes lifeHop{0%,100%{transform:translateY(3%)}42%{transform:translateY(-8%)}58%{transform:translateY(0) scale(1.05,.94)}}
+@keyframes lifeSway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes lifeSteam{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6%) rotate(3deg)}}
+@keyframes lifeBob{0%,100%{transform:translateY(2%)}50%{transform:translateY(-6%)}}
+@keyframes lifeWobble{0%,100%{transform:scale(1,1)}35%{transform:scale(1.08,.9)}70%{transform:scale(.93,1.07)}}
+@keyframes lifePulse{0%,100%{transform:scale(.95)}50%{transform:scale(1.06)}}
 .tile span.glyph{width:auto;height:auto;padding:0;font-size:clamp(36px,9vw,64px);line-height:1}
 .tile .nm{position:absolute;z-index:2;left:4px;right:4px;bottom:3px;margin:0;font-size:10px;font-weight:700;letter-spacing:.2px;
   text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,.45)}
@@ -198,9 +210,15 @@ body.dream .board{background:linear-gradient(145deg,#241a4d,#1a1040)}
 .sellbtn:hover:not(:disabled){transform:translateY(-2px)}
 .sellbtn:disabled{opacity:.45;cursor:not-allowed}
 .sellbtn .em{font-size:21px;display:block;margin-bottom:3px}
-.pillow{flex:none;width:86px;height:64px;padding:0;border:none;background:none;cursor:pointer}
-.pillow svg{width:86px;height:64px;display:block;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
+.sleepdock{display:flex;align-items:center;justify-content:center;gap:14px}
+.sleeptap{min-width:140px;text-align:left}
+.sleeptap b{display:block;font-family:'Unbounded';font-size:14px;margin-bottom:2px}
+.pillow{flex:none;width:108px;height:78px;padding:0;border:none;background:none;cursor:pointer}
+.pillow svg{width:108px;height:78px;display:block;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
 .pillow:active{transform:scale(.94)}
+.dreamabout{margin-top:8px;font-size:12px;color:var(--cream-dim)}
+.dreamabout summary{cursor:pointer;font-weight:700;color:var(--cream)}
+.dreamabout p{margin:6px 0 0;line-height:1.45}
 .tapstats{margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.24);border:1px solid var(--line)}
 .tapstats .row{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--cream-dim);flex-wrap:wrap}
 .tapstats .row b{color:var(--gold);font-family:'Unbounded';font-size:13px}
@@ -441,7 +459,9 @@ footer button{background:none;border:none;color:var(--danger);font-size:11px;cur
   body[data-tab="world"] #right{width:min(760px,100%);margin:0 auto}
   body[data-tab="world"] .wheelpanel{background:none;border:none;box-shadow:none;padding:0}
   body[data-tab="world"] .wheelpanel h2,body[data-tab="world"] .wheelnote,body[data-tab="world"] .sideextra{display:none}
-  body[data-tab="world"] .wheelwrap{width:min(88vw,680px);height:min(88vw,680px)}
+  body[data-tab="world"] .wheelwrap{width:min(56vh,78vw,520px);height:min(56vh,78vw,520px);margin-bottom:2px}
+  body[data-tab="world"] .dreampanel{background:none;border:none;box-shadow:none;padding:0 8px 8px;width:min(480px,100%);margin:0 auto}
+  body[data-tab="world"] .pillow,body[data-tab="world"] .pillow svg{width:124px;height:90px}
   .tile .nm{font-size:9px}
   .roomgrid{display:block}
   .roomgrid aside{display:block;margin-top:16px}
@@ -468,8 +488,12 @@ footer button{background:none;border:none;color:var(--danger);font-size:11px;cur
   body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) .tapstats{grid-column:1;grid-row:3;margin:0;padding:4px 10px}
   body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) footer{display:none}
 }
-.atlaswrap{overflow:auto;border-radius:18px;border:1px solid var(--line);background:#1c6f9a}
-.atlas{position:relative;min-width:980px;height:490px;background:#6ec4e4}
+.atlaswrap{position:relative;overflow:hidden;width:100%;aspect-ratio:2/1;max-height:min(62vh,520px);border-radius:18px;border:1px solid var(--line);background:#1c6f9a;touch-action:none;cursor:grab}
+.atlaswrap:active{cursor:grabbing}
+.atlas{position:absolute;inset:0;width:100%;height:100%;min-width:0;background:#6ec4e4;transform-origin:0 0}
+.zoombar{position:absolute;right:10px;bottom:10px;z-index:5;display:flex;flex-direction:column;gap:6px}
+.zoombar button{width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.45);background:rgba(8,28,48,.78);color:#fff;font-size:24px;font-weight:700;line-height:1;cursor:pointer;font-family:'Rubik'}
+.zoombar button:active{transform:scale(.94)}
 .worldsvg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pinwrap{position:absolute;transform:translate(-50%,-21px);width:42px;height:42px}
 .pin{position:relative;width:42px;height:42px;padding:0;background:transparent;border:0;color:#fff;cursor:pointer}
@@ -513,4 +537,4 @@ footer button{background:none;border:none;color:var(--danger);font-size:11px;cur
 .cupbar{clear:both;height:8px;margin-top:4px;border-radius:99px;background:rgba(0,0,0,.35);overflow:hidden}
 .cupbar i{display:block;height:100%;background:linear-gradient(90deg,var(--caramel),var(--gold))}
 #cupPanel .collect{margin-top:8px}
-@media (prefers-reduced-motion:reduce){.blob,.adstage .em,.tbl .guest{animation:none}.boardwrap.shake{animation:none}#wheelRot{transition-duration:1.2s}}
+@media (prefers-reduced-motion:reduce){.blob,.adstage .em,.tbl .guest,.tile .glyph{animation:none}.boardwrap.shake{animation:none}#wheelRot{transition-duration:1.2s}}

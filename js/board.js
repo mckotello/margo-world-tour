@@ -13,9 +13,15 @@ const FLOUR = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://
     <path d="M16 46c1-8 6-14 16-18 8 2 14 8 16 18" fill="#fff"/>
     <circle cx="24" cy="36" r="5.5"/><circle cx="33" cy="32" r="6.5"/><circle cx="41" cy="38" r="5"/>
     <circle cx="28" cy="42" r="4"/><circle cx="37" cy="44" r="3.6"/>
-    <circle cx="14" cy="30" r="1.5"/><circle cx="20" cy="22" r="1.3"/><circle cx="30" cy="16" r="1.4"/>
-    <circle cx="42" cy="18" r="1.2"/><circle cx="50" cy="26" r="1.5"/><circle cx="52" cy="36" r="1.2"/>
-    <circle cx="12" cy="40" r="1.3"/><circle cx="18" cy="14" r="1"/><circle cx="46" cy="14" r="1.1"/>
+    <circle cx="14" cy="30" r="1.5"><animate attributeName="cy" values="32;16;32" dur="2.2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".2;1;.2" dur="2.2s" repeatCount="indefinite"/></circle>
+    <circle cx="20" cy="22" r="1.3"><animate attributeName="cy" values="26;10;26" dur="1.7s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.15;1" dur="1.7s" repeatCount="indefinite"/></circle>
+    <circle cx="30" cy="16" r="1.4"><animate attributeName="cy" values="20;8;20" dur="2.6s" repeatCount="indefinite"/></circle>
+    <circle cx="42" cy="18" r="1.2"><animate attributeName="cy" values="22;9;22" dur="1.9s" repeatCount="indefinite"/><animate attributeName="opacity" values=".3;1;.3" dur="1.9s" repeatCount="indefinite"/></circle>
+    <circle cx="50" cy="26" r="1.5"><animate attributeName="cy" values="30;14;30" dur="2.4s" repeatCount="indefinite"/></circle>
+    <circle cx="52" cy="36" r="1.2"><animate attributeName="cy" values="38;20;38" dur="2s" repeatCount="indefinite"/></circle>
+    <circle cx="12" cy="40" r="1.3"><animate attributeName="cy" values="42;24;42" dur="2.8s" repeatCount="indefinite"/></circle>
+    <circle cx="18" cy="14" r="1"><animate attributeName="cy" values="16;6;16" dur="1.5s" repeatCount="indefinite"/></circle>
+    <circle cx="46" cy="14" r="1.1"><animate attributeName="cy" values="16;7;16" dur="2.1s" repeatCount="indefinite"/></circle>
   </g>
 </svg>`)}`;
 
@@ -49,6 +55,21 @@ const CROISSANT = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="htt
     <animate attributeName="ry" values="2;2;0.2;2;2" keyTimes="0;0.88;0.92;0.96;1" dur="4.2s" repeatCount="indefinite"/>
   </ellipse>
 </svg>`)}`;
+
+const LIFE = {
+  hop: "🥐🥖🧁🍰🎂🍫💒🥨🍩🥞🥧🍮🍧🍡🥮🍔",
+  sway: "🌾🌿🌷🌸🍋🍊🍑🍒🍇🫒🧄🧅🍎🌶️",
+  steam: "☕🍵🫖🍺🍷🥃🍾🍹🥤",
+  bob: "⛵🌉🏛️🏰🗼🗽🏯🏮🐉🎤🐘🚲🎢🏗️🌃🏙️",
+  wobble: "🥣🥟🥔🍚🍙🍣🍕🌭🌮🥪🍟🍝🥘🍜🍛",
+};
+
+function lifeKind(em) {
+  for (const kind of Object.keys(LIFE)) {
+    if (LIFE[kind].includes(em)) return kind;
+  }
+  return ["hop", "sway", "bob", "wobble", "pulse"][(em.codePointAt(0) || 0) % 5];
+}
 
 function emojiSvg(em) {
   const parts = [];
@@ -123,7 +144,8 @@ export class Board {
     const icon = document.createElement("span");
     icon.className = "em";
     const img = document.createElement("img");
-    img.className = "glyph";
+    img.className = "glyph life-" + lifeKind(em);
+    img.style.animationDelay = ((t.r * 4 + t.c) * 0.17) + "s";
     img.alt = "";
     img.draggable = false;
     img.src = nm === "Мука" ? FLOUR : nm === "Тесто" ? DOUGH : nm === "Круассан" ? CROISSANT : emojiSvg(em);

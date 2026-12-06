@@ -87,7 +87,6 @@
       </button>
       <small class="ovenmeta" id="ovenInfo"></small>
     </div>
-    <button class="pillow" id="pillowBtn" title="Получить сон" aria-label="Подушка сна"><svg viewBox="0 0 72 56" aria-hidden="true"><ellipse cx="36" cy="32" rx="30" ry="16" fill="#f4efe6" stroke="#c9b8a0" stroke-width="2"/><ellipse cx="36" cy="30" rx="22" ry="10" fill="#fffaf3"/><path d="M22 24c2-6 8-8 14-6" fill="none" stroke="#d7cbb8" stroke-width="2" stroke-linecap="round"/><text x="50" y="16" font-size="11" fill="#8a6bb5" font-family="Arial">z</text><text x="58" y="10" font-size="8" fill="#b08ad4" font-family="Arial">z</text></svg></button>
     <button class="sellbtn" id="sellBest"><span class="em">💰</span>Продать старшее</button>
   </div>
   <div class="tapstats">
@@ -104,9 +103,18 @@
     <button class="spinbtn" id="spinBtn">Крутить</button>
     <div class="wheelnote" id="wheelNote"></div>
   </div>
-  <div class="panel">
-    <h2>💤 Режим «СОН»</h2>
-    <div class="dreamstat" id="dreamStatus"></div>
+  <div class="panel dreampanel">
+    <div class="sleepdock">
+      <button class="pillow" id="pillowBtn" title="Получить сон" aria-label="Подушка сна"><svg viewBox="0 0 72 56" aria-hidden="true"><ellipse cx="36" cy="32" rx="30" ry="16" fill="#f4efe6" stroke="#c9b8a0" stroke-width="2"/><ellipse cx="36" cy="30" rx="22" ry="10" fill="#fffaf3"/><path d="M22 24c2-6 8-8 14-6" fill="none" stroke="#d7cbb8" stroke-width="2" stroke-linecap="round"/><text x="50" y="16" font-size="11" fill="#8a6bb5" font-family="Arial">z</text><text x="58" y="10" font-size="8" fill="#b08ad4" font-family="Arial">z</text></svg></button>
+      <div class="sleeptap">
+        <b>Подушка сна</b>
+        <div class="dreamstat" id="dreamStatus"></div>
+      </div>
+    </div>
+    <details class="dreamabout">
+      <summary>Как устроен сон</summary>
+      <p id="dreamHelp"></p>
+    </details>
     <div class="tokenrow" id="dreamTokens"></div>
     <div class="dreamrow" id="dreamBuy"></div>
     <button class="wake" id="wakeBtn" style="display:none">⏰ Проснуться и конвертировать</button>
@@ -155,7 +163,7 @@
     <h2 id="mapTitle">🌐 Карта мира</h2>
   </div>
   <div id="worldPane">
-    <div class="atlaswrap">
+    <div class="atlaswrap" id="atlasViewport">
       <div class="atlas" id="worldMap">
         <svg class="worldsvg" viewBox="0 0 360 180" preserveAspectRatio="none" aria-hidden="true">
           <rect width="360" height="180" fill="#6ec4e4"/>
@@ -193,8 +201,12 @@
         </svg>
         <div id="mapPins"></div>
       </div>
+      <div class="zoombar">
+        <button type="button" id="mapZoomIn" aria-label="Увеличить">+</button>
+        <button type="button" id="mapZoomOut" aria-label="Уменьшить">−</button>
+      </div>
     </div>
-    <p class="hint">Тап по столице открывает карту города. Кафе, рестораны и меню пока одинаковые везде.</p>
+    <p class="hint">Щипок, колёсико или +/− увеличивают карту. Тап по столице открывает город.</p>
   </div>
   <div id="cityPane" hidden>
     <div class="citymap" id="cityStreets"></div>
