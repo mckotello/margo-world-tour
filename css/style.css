@@ -39,7 +39,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
 ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--gold),var(--mint))}
 *{scrollbar-width:thin;scrollbar-color:var(--caramel) rgba(0,0,0,.35)}
 #fx{position:fixed;inset:0;z-index:90;pointer-events:none}
-#app,#roomView,#mapView,#loungeView{position:relative;z-index:1;max-width:1500px;margin:0 auto;padding:0 16px 90px}
+#app,#roomView,#mapView,#loungeView{position:relative;z-index:1;max-width:1500px;margin:0 auto;padding:0 16px 24px}
 #roomView,#mapView,#loungeView{display:none}
 body.room #app,body.atlas #app,body.lounge #app{display:none}
 body.room #roomView{display:block}
@@ -70,7 +70,8 @@ body.dream .pill.dream{display:flex}
 .iconbtn:hover{transform:translateY(-2px);border-color:var(--caramel);box-shadow:0 6px 16px rgba(232,145,45,.3)}
 .iconbtn:active{transform:scale(.93)}
 header .iconbtn{width:auto;min-width:48px;height:52px;padding:0 2px;border:none;background:none;box-shadow:none;font-size:40px;line-height:1}
-header .iconbtn .cupico{width:40px;height:40px;display:block}
+header .iconbtn .cupico,header .iconbtn .earth,header .iconbtn .newhome{width:40px;height:40px;display:block}
+header .iconbtn.on{filter:drop-shadow(0 0 8px rgba(255,201,60,.95))}
 header .iconbtn:hover{border-color:transparent;box-shadow:none;transform:translateY(-2px) scale(1.08)}
 header .iconbtn.room{border:none;color:inherit}
 .iconbtn.room{border-color:rgba(125,201,94,.5);color:var(--pistachio)}
@@ -434,8 +435,7 @@ footer button{background:none;border:none;color:var(--danger);font-size:11px;cur
   aside{position:static;max-height:none;overflow:visible;display:none;padding-right:0}
   body[data-tab="shop"] #left{display:block}
   body[data-tab="world"] #right{display:block}
-  #tabs{display:block}
-  #app,#roomView,#mapView,#loungeView{padding-bottom:110px}
+  body[data-tab="shop"] #center,body[data-tab="world"] #center{display:none}
   .tile .nm{font-size:9px}
   .roomgrid{display:block}
   .roomgrid aside{display:block;margin-top:16px}
@@ -446,15 +446,20 @@ footer button{background:none;border:none;color:var(--danger);font-size:11px;cur
   .scene[data-tier="4"]{height:370px}
   .citylist{max-height:none}
   body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge){height:100dvh;overflow:hidden;display:flex;flex-direction:column}
-  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) #app{flex:1;min-height:0;overflow:hidden;padding-bottom:70px;display:flex;flex-direction:column}
-  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) .layout{flex:1;min-height:0;display:flex;flex-direction:column}
-  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) #center{flex:1;min-height:0;display:flex;flex-direction:column}
-  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) .citybanner{margin-bottom:6px;padding:6px 10px}
-  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) .scorebar{margin-bottom:6px}
-  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) .boardwrap{flex:1;min-height:0;container-type:size;display:grid;place-items:center}
+  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) header{padding:6px 2px;margin-bottom:4px}
+  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) #app{flex:1;min-height:0;width:100%;max-width:none;margin:0;align-self:stretch;overflow:hidden;padding-bottom:8px;display:flex;flex-direction:column}
+  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) .layout{flex:1;min-height:0;min-width:0;max-width:none;width:100%;align-items:stretch;display:flex;flex-direction:column}
+  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) #center{flex:1;min-height:0;min-width:0;width:100%;align-self:stretch;display:grid;grid-template-columns:minmax(0,1fr) 112px;grid-template-rows:minmax(0,1fr) auto;gap:6px 8px}
+  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) .boardwrap{grid-column:1;grid-row:1 / span 2;min-height:0;min-width:0;container-type:size;display:grid;place-items:center}
   body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) .board{width:min(100cqw,100cqh);height:min(100cqw,100cqh)}
-  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) .hint{margin:4px 0;min-height:0}
-  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) footer{margin-top:4px}
+  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) .hint{display:none}
+  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) .oven{grid-column:2;grid-row:1;align-self:end;margin:0;flex-direction:column;align-items:stretch;gap:6px}
+  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) .tapbtn,
+  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) .furnace{width:112px;height:78px}
+  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) .mouth em{font-size:13px}
+  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) .sellbtn{width:112px;height:58px}
+  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) .tapstats{grid-column:2;grid-row:2;margin:0;padding:6px 8px}
+  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) footer{display:none}
 }
 .atlaswrap{overflow:auto;border-radius:18px;border:1px solid var(--line);background:#1c6f9a}
 .atlas{position:relative;min-width:980px;height:490px;background:#6ec4e4}

@@ -42,12 +42,20 @@ export function initInput() {
     else if (!$("#battleModal").classList.contains("show") && !document.body.classList.contains("room") && !document.body.classList.contains("atlas") && !document.body.classList.contains("lounge")) runtime.main.move(dir);
   });
 
-  document.querySelectorAll("#tabs button").forEach((b) => {
-    b.onclick = () => {
-      document.body.dataset.tab = b.dataset.tab;
-      document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x === b));
-      if (b.dataset.tab === "bakery") runtime.main.resize();
-      scrollTo({ top: 0, behavior: "smooth" });
-    };
-  });
+  const showTab = (tab) => {
+    const covered = document.body.classList.contains("atlas") || document.body.classList.contains("room") || document.body.classList.contains("lounge");
+    const next = document.body.dataset.tab === tab && !covered ? "bakery" : tab;
+    if (covered) {
+      if (document.body.classList.contains("atlas")) hooks.closeAtlas();
+      if (document.body.classList.contains("room")) hooks.closeRoom();
+      if (document.body.classList.contains("lounge")) hooks.closeLounge();
+    }
+    document.body.dataset.tab = next;
+    $("#shopBtn").classList.toggle("on", next === "shop");
+    $("#moreBtn").classList.toggle("on", next === "world");
+    if (next === "bakery") runtime.main.resize();
+    scrollTo({ top: 0 });
+  };
+  $("#shopBtn").onclick = () => showTab("shop");
+  $("#moreBtn").onclick = () => showTab("world");
 }
