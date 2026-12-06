@@ -7,7 +7,23 @@ import { fmt, nextId, ri } from "./util.js";
 
 const VECT = { up: [-1, 0], down: [1, 0], left: [0, -1], right: [0, 1] };
 
+const GRAINS = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g>
+    <ellipse cx="16" cy="20" rx="4.2" ry="8" fill="#fff6df" transform="rotate(-32 16 20)"/>
+    <ellipse cx="28" cy="16" rx="4" ry="7.4" fill="#f0ddb0" transform="rotate(18 28 16)"/>
+    <ellipse cx="40" cy="22" rx="4.2" ry="8" fill="#fff6df" transform="rotate(-14 40 22)"/>
+    <ellipse cx="50" cy="18" rx="3.6" ry="7" fill="#e7d29a" transform="rotate(24 50 18)"/>
+    <ellipse cx="22" cy="34" rx="4.4" ry="8.2" fill="#fff1cc" transform="rotate(12 22 34)"/>
+    <ellipse cx="34" cy="32" rx="4" ry="7.6" fill="#f3e2b4" transform="rotate(-26 34 32)"/>
+    <ellipse cx="46" cy="36" rx="4.2" ry="8" fill="#fff6df" transform="rotate(8 46 36)"/>
+    <ellipse cx="18" cy="48" rx="3.8" ry="7.2" fill="#e7d29a" transform="rotate(-18 18 48)"/>
+    <ellipse cx="32" cy="48" rx="4.2" ry="8" fill="#fff6df" transform="rotate(20 32 48)"/>
+    <ellipse cx="46" cy="50" rx="3.8" ry="7" fill="#f0ddb0" transform="rotate(-8 46 50)"/>
+  </g>
+</svg>`)}`;
+
 function emojiSvg(em) {
+  if (em === "🍚") return GRAINS;
   const parts = [];
   for (const ch of em) {
     const cp = ch.codePointAt(0);

@@ -72,10 +72,24 @@
   <div class="oven">
     <div class="ovencol">
       <button class="tapbtn" id="tapBtn" aria-label="Печь">
-        <span class="stove">
-          <span class="stovetop"></span>
-          <span class="door"><span class="fill" id="ovenFill"></span><em>тап</em></span>
-        </span>
+        <svg class="furnace" viewBox="0 0 80 56" aria-hidden="true">
+          <g shape-rendering="crispEdges">
+            <rect x="10" y="0" width="12" height="10" fill="#7d7d7d"/>
+            <rect x="12" y="2" width="8" height="4" fill="#242424"/>
+            <rect x="4" y="8" width="72" height="36" fill="#8e8e8e"/>
+            <rect x="4" y="8" width="72" height="4" fill="#c4c4c4"/>
+            <rect x="4" y="40" width="72" height="4" fill="#5c5c5c"/>
+            <rect x="68" y="12" width="8" height="28" fill="#6a6a6a"/>
+            <rect x="8" y="12" width="4" height="28" fill="#6a6a6a"/>
+            <rect x="18" y="18" width="42" height="18" fill="#1c1c1c"/>
+            <rect x="22" y="28" width="34" height="6" fill="#c2410c"/>
+            <rect x="26" y="24" width="8" height="6" fill="#ffd15a"/>
+            <rect x="36" y="22" width="6" height="8" fill="#ff8a1e"/>
+            <rect x="12" y="44" width="10" height="10" fill="#4e4e4e"/>
+            <rect x="56" y="44" width="10" height="10" fill="#4e4e4e"/>
+          </g>
+        </svg>
+        <span class="mouth"><span class="fill" id="ovenFill"></span><em>тап</em></span>
       </button>
       <small class="ovenmeta" id="ovenInfo"></small>
     </div>
