@@ -261,12 +261,16 @@ export function tickLounge() {
   renderCup();
 }
 
+export function closeLounge() {
+  document.body.classList.remove("lounge");
+  scrollTo({ top: 0 });
+}
+
 export function openLounge() {
   if (document.body.classList.contains("atlas") && hooks.closeAtlas) hooks.closeAtlas();
-  else if (document.body.classList.contains("room") && hooks.closeRoom) hooks.closeRoom();
-  document.body.dataset.tab = "bakery";
-  document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === "bakery"));
-  $("#lounge").scrollIntoView({ block: "center" });
+  if (document.body.classList.contains("room") && hooks.closeRoom) hooks.closeRoom();
+  document.body.classList.add("lounge");
+  scrollTo({ top: 0 });
   $("#chatInput").focus();
 }
 
@@ -286,7 +290,9 @@ export function initLounge() {
     sendChat($("#chatInput").value);
     $("#chatInput").value = "";
   };
-  $("#chatBtn").onclick = openLounge;
+  $("#chatBtn").onclick = () => (document.body.classList.contains("lounge") ? closeLounge() : openLounge());
+  $("#loungeBack").onclick = closeLounge;
+  hooks.closeLounge = closeLounge;
   if (S.cup && Date.now() >= S.cup.end) finishCup();
   renderLounge();
   hooks.scoreCup = scoreCup;

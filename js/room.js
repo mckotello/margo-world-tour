@@ -121,6 +121,7 @@ export function renderRoomLog() {
 }
 
 export function openRoom() {
+  document.body.classList.remove("lounge", "atlas");
   document.body.classList.add("room");
   renderRoom();
   scrollTo({ top: 0 });

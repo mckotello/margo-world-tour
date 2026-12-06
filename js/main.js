@@ -76,6 +76,13 @@ addEventListener("resize", () => {
   runtime.main.resize();
   if (runtime.battle) runtime.battle.resize();
 });
+if (typeof ResizeObserver !== "undefined") {
+  const watchBoard = new ResizeObserver(() => {
+    runtime.main.resize();
+    if (runtime.battle) runtime.battle.resize();
+  });
+  watchBoard.observe(runtime.main.el);
+}
 addEventListener("beforeunload", save);
 document.addEventListener("visibilitychange", () => { if (document.hidden) save(); });
 addEventListener("pointerdown", audio, { once: true });

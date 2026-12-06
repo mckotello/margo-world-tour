@@ -25,9 +25,9 @@
   <div class="pill dream" id="dreamBadge">💤 СОН <span id="dreamBadgeTime">15:00</span></div>
   <div class="pill gold" id="coinPill">💰 <span id="coins">0</span></div>
   <div class="pill tro">🏆 <span id="trophies">0</span></div>
-  <button class="iconbtn room" id="roomBtn" title="Зал кафе">🚪 Кафе</button>
-  <button class="iconbtn" id="mapBtn" title="Карта мира">🗺️ Мир</button>
-  <button class="iconbtn" id="chatBtn" title="Флудилка">💬 Чат</button>
+  <button class="iconbtn room" id="roomBtn" title="Зал кафе" aria-label="Кафе">🚪</button>
+  <button class="iconbtn" id="mapBtn" title="Карта мира" aria-label="Мир">🗺️</button>
+  <button class="iconbtn" id="chatBtn" title="Флудилка" aria-label="Чат">💬</button>
   <button class="iconbtn" id="soundBtn" title="Звук">🔊</button>
   <button class="iconbtn" id="restartBtn" title="Новая кухня">🔄</button>
 </header>
@@ -70,25 +70,21 @@
   <div class="boardwrap" id="boardWrap"><div class="board" id="board" aria-label="Игровое поле"></div></div>
   <p class="hint" id="hintLine"></p>
   <div class="oven">
-    <button class="tapbtn" id="tapBtn"><div class="fill" id="ovenFill"></div><span>🔥 ПЕЧЬ — ТАПАЙ!<small id="ovenInfo"></small></span></button>
+    <div class="ovencol">
+      <button class="tapbtn" id="tapBtn" aria-label="Печь">
+        <span class="stove">
+          <span class="stovetop"></span>
+          <span class="door"><span class="fill" id="ovenFill"></span><em>тап</em></span>
+        </span>
+      </button>
+      <small class="ovenmeta" id="ovenInfo"></small>
+    </div>
     <button class="sellbtn" id="sellBest"><span class="em">💰</span>Продать старшее</button>
   </div>
   <div class="tapstats">
     <div class="row"><span>Тапов всего:</span><b id="tapCount">0</b><span class="tag" id="tapLvl">Уровень 1</span><span id="tapNext"></span></div>
     <div class="tapbar"><i id="tapBar"></i></div>
     <div class="chargeline" id="chargeLine"></div>
-  </div>
-  <div class="panel" id="lounge">
-    <h2>💬 Флудилка <span class="sub" id="loungeWhere"></span></h2>
-    <div class="chatlog" id="chatLog"></div>
-    <form class="chatrow" id="chatForm">
-      <input id="chatInput" maxlength="80" placeholder="Написать шефам…" autocomplete="off">
-      <button type="submit">➤</button>
-    </form>
-  </div>
-  <div class="panel" id="cupPanel">
-    <h2>🌍 Кубок стран <span class="sub" id="cupTimer"></span></h2>
-    <div id="cupBody"></div>
   </div>
 </section>
 
@@ -122,6 +118,25 @@
 </aside>
 </div>
 <footer>Пекарня 2048 · прогресс сохраняется в браузере · <button id="fullReset">полный сброс</button></footer>
+</div>
+
+<!-- ================= LOUNGE ================= -->
+<div id="loungeView">
+  <div class="roomhead">
+    <button class="iconbtn back" id="loungeBack" aria-label="На кухню">←</button>
+    <h2>💬 Флудилка <span class="sub" id="loungeWhere"></span></h2>
+  </div>
+  <div class="panel" id="lounge">
+    <div class="chatlog" id="chatLog"></div>
+    <form class="chatrow" id="chatForm">
+      <input id="chatInput" maxlength="80" placeholder="Написать шефам…" autocomplete="off">
+      <button type="submit" aria-label="Отправить">➤</button>
+    </form>
+  </div>
+  <div class="panel" id="cupPanel">
+    <h2>🌍 Кубок стран <span class="sub" id="cupTimer"></span></h2>
+    <div id="cupBody"></div>
+  </div>
 </div>
 
 <!-- ================= MAP ================= -->

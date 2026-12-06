@@ -39,11 +39,12 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
 ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--gold),var(--mint))}
 *{scrollbar-width:thin;scrollbar-color:var(--caramel) rgba(0,0,0,.35)}
 #fx{position:fixed;inset:0;z-index:90;pointer-events:none}
-#app,#roomView,#mapView{position:relative;z-index:1;max-width:1500px;margin:0 auto;padding:0 16px 90px}
-#roomView,#mapView{display:none}
-body.room #app,body.atlas #app{display:none}
+#app,#roomView,#mapView,#loungeView{position:relative;z-index:1;max-width:1500px;margin:0 auto;padding:0 16px 90px}
+#roomView,#mapView,#loungeView{display:none}
+body.room #app,body.atlas #app,body.lounge #app{display:none}
 body.room #roomView{display:block}
 body.atlas #mapView{display:block}
+body.lounge #loungeView{display:block}
 header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
   padding:12px 4px;margin:0 -4px 14px;background:linear-gradient(180deg,rgba(36,16,25,.95),rgba(36,16,25,.8));
   backdrop-filter:blur(12px);border-bottom:1px solid rgba(232,145,45,.25)}
@@ -55,17 +56,19 @@ body.dream header{background:linear-gradient(180deg,rgba(18,10,38,.95),rgba(18,1
 .logo small{display:block;font-family:'Rubik';font-weight:500;font-size:11px;color:var(--cream-dim);letter-spacing:.4px;margin-top:3px}
 .pill{display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;font-weight:700;font-size:14.5px;
   background:linear-gradient(145deg,var(--surface2),var(--surface));border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.35)}
-.pill.gold{border-color:rgba(255,201,60,.55);color:var(--gold)}
+.pill.gold{border-color:rgba(255,201,60,.55);color:var(--gold);padding:12px 20px;font-size:28px;min-height:58px}
+.pill.gold #coins{font-family:'Unbounded';font-size:32px;line-height:1;font-weight:700}
 .pill.tro{border-color:rgba(57,208,196,.45);color:var(--mint)}
 .pill.dream{display:none;border-color:var(--violet);color:#e6d9ff;background:linear-gradient(135deg,rgba(176,107,255,.35),rgba(87,230,255,.2));animation:dreamPulse 2.4s ease-in-out infinite}
 body.dream .pill.dream{display:flex}
 @keyframes dreamPulse{50%{box-shadow:0 0 22px rgba(176,107,255,.6)}}
 .pill.pulse{animation:pillPulse .45s ease}
 @keyframes pillPulse{40%{transform:scale(1.14);box-shadow:0 0 22px rgba(255,201,60,.6)}}
-.iconbtn{height:42px;min-width:42px;padding:0 12px;border-radius:12px;border:1px solid var(--line);cursor:pointer;font-size:16px;
+.iconbtn{height:46px;min-width:46px;padding:0 12px;border-radius:12px;border:1px solid var(--line);cursor:pointer;font-size:22px;
   background:linear-gradient(145deg,var(--surface2),var(--surface));color:var(--cream);transition:.15s;display:flex;align-items:center;gap:6px;justify-content:center;font-family:'Rubik';font-weight:700}
 .iconbtn:hover{transform:translateY(-2px);border-color:var(--caramel);box-shadow:0 6px 16px rgba(232,145,45,.3)}
 .iconbtn:active{transform:scale(.93)}
+header .iconbtn{width:46px;padding:0}
 .iconbtn.room{border-color:rgba(125,201,94,.5);color:var(--pistachio)}
 .layout{display:grid;grid-template-columns:300px minmax(340px,520px) 340px;gap:18px;justify-content:center;align-items:start}
 .panel{background:linear-gradient(165deg,rgba(70,40,26,.85),rgba(58,36,23,.9));border:1px solid var(--line);
@@ -128,7 +131,7 @@ body.dream .citybanner{background:linear-gradient(100deg,rgba(176,107,255,.3),rg
 .scorebar{display:flex;gap:10px;margin-bottom:12px}
 .scorebox{flex:1;text-align:center;padding:8px 6px;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid var(--line);min-width:0}
 .scorebox small{display:block;font-size:9.5px;letter-spacing:.8px;color:var(--cream-dim);text-transform:uppercase}
-.scorebox b{font-family:'Unbounded';font-size:18px;color:var(--gold)}
+.scorebox b{font-family:'Unbounded';font-size:26px;color:var(--gold)}
 .scorebox .boost{font-size:9.5px;color:var(--mint);display:block;height:12px}
 .boardwrap{position:relative;border-radius:20px;padding:6px;background:linear-gradient(145deg,#7a4a26,#5c3a22 60%,#4a2c18);
   box-shadow:0 16px 44px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,243,220,.18),0 0 0 1px rgba(255,201,60,.2)}
@@ -173,17 +176,24 @@ body.dream .board{background:linear-gradient(145deg,#241a4d,#1a1040)}
 .hint{font-size:11px;color:var(--cream-dim);text-align:center;margin:10px 4px;line-height:1.5;min-height:32px}
 .hint b{color:var(--gold)}
 .hint.full{color:var(--warn)}
-.oven{margin-top:10px;display:flex;gap:10px;align-items:stretch}
-.tapbtn{flex:1;position:relative;border:none;border-radius:16px;cursor:pointer;padding:13px 14px;overflow:hidden;
-  font-family:'Unbounded';font-weight:700;font-size:15px;color:#2a1005;
-  background:linear-gradient(135deg,var(--gold),var(--caramel) 60%,var(--strawberry));
-  box-shadow:0 8px 24px rgba(232,145,45,.45),inset 0 2px 0 rgba(255,255,255,.4);transition:.1s}
-.tapbtn:active{transform:scale(.96)}
-.tapbtn.charged{background:linear-gradient(135deg,var(--mint),var(--pistachio) 55%,var(--gold));box-shadow:0 0 26px rgba(57,208,196,.6)}
-.tapbtn small{display:block;font-family:'Rubik';font-weight:500;font-size:11px;margin-top:3px;opacity:.85}
-.tapbtn .fill{position:absolute;left:0;top:0;bottom:0;background:rgba(255,255,255,.32);width:0%;transition:width .1s;pointer-events:none}
-.tapbtn span{position:relative}
-.sellbtn{flex:none;width:112px;border-radius:16px;border:1px solid rgba(125,201,94,.55);cursor:pointer;padding:10px 6px;
+.oven{margin-top:10px;display:flex;gap:10px;align-items:flex-start}
+.ovencol{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.tapbtn{position:relative;width:100%;height:132px;border:none;border-radius:18px;cursor:pointer;padding:8px 10px 10px;overflow:hidden;
+  color:#2a1005;background:linear-gradient(180deg,#5a3a2a,#2c1812);
+  box-shadow:0 8px 22px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,220,160,.25);transition:.1s}
+.tapbtn:active{transform:scale(.97)}
+.tapbtn.charged{box-shadow:0 0 22px rgba(57,208,196,.7),inset 0 2px 0 rgba(255,220,160,.25)}
+.tapbtn.charged .door{box-shadow:inset 0 0 16px rgba(80,255,220,.55),0 0 0 3px #39d0c4}
+.stove{position:relative;z-index:1;display:flex;flex-direction:column;height:100%;gap:6px}
+.stovetop{height:28px;border-radius:8px;background:#140c09;display:flex;justify-content:space-evenly;align-items:center;box-shadow:inset 0 2px 4px rgba(0,0,0,.55)}
+.stovetop::before,.stovetop::after{content:"";width:20px;height:20px;border-radius:50%;border:3px solid #e0b15a;box-shadow:inset 0 0 0 4px #3a2418,0 0 8px rgba(255,140,40,.7)}
+.door{position:relative;flex:1;border-radius:10px;overflow:hidden;display:grid;place-items:center;
+  background:linear-gradient(180deg,#ffd27a,#e07a2f 46%,#8a3414);border:4px solid #efe2c4;
+  box-shadow:inset 0 0 22px rgba(255,90,20,.4)}
+.door em{position:relative;z-index:1;font-style:normal;font-family:'Unbounded';font-weight:700;font-size:28px;letter-spacing:.5px;color:#2a1005}
+.door .fill{position:absolute;left:0;top:0;bottom:0;width:0%;background:rgba(255,255,255,.38);transition:width .1s;pointer-events:none}
+.ovenmeta{display:block;text-align:center;font-family:'Rubik';font-size:12px;color:var(--cream-dim)}
+.sellbtn{flex:none;width:112px;height:132px;border-radius:16px;border:1px solid rgba(125,201,94,.55);cursor:pointer;padding:10px 6px;
   background:linear-gradient(145deg,rgba(125,201,94,.22),rgba(57,208,196,.16));color:var(--cream);font-family:'Rubik';font-weight:700;font-size:11.5px;transition:.15s}
 .sellbtn:hover:not(:disabled){transform:translateY(-2px)}
 .sellbtn:disabled{opacity:.45;cursor:not-allowed}
@@ -426,7 +436,7 @@ footer button{background:none;border:none;color:var(--danger);font-size:11px;cur
   body[data-tab="shop"] #left{display:block}
   body[data-tab="world"] #right{display:block}
   #tabs{display:block}
-  #app,#roomView,#mapView{padding-bottom:110px}
+  #app,#roomView,#mapView,#loungeView{padding-bottom:110px}
   .tile .nm{font-size:9px}
   .roomgrid{display:block}
   .roomgrid aside{display:block;margin-top:16px}
@@ -436,6 +446,16 @@ footer button{background:none;border:none;color:var(--danger);font-size:11px;cur
   .scene[data-tier="3"]{height:340px}
   .scene[data-tier="4"]{height:370px}
   .citylist{max-height:none}
+  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge){height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) #app{flex:1;min-height:0;overflow:hidden;padding-bottom:70px;display:flex;flex-direction:column}
+  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) .layout{flex:1;min-height:0;display:flex;flex-direction:column}
+  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) #center{flex:1;min-height:0;display:flex;flex-direction:column}
+  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) .citybanner{margin-bottom:6px;padding:6px 10px}
+  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) .scorebar{margin-bottom:6px}
+  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) .boardwrap{flex:1;min-height:0;container-type:size;display:grid;place-items:center}
+  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) .board{width:min(100cqw,100cqh);height:min(100cqw,100cqh)}
+  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) .hint{margin:4px 0;min-height:0}
+  body[data-tab="bakery"]:not(.room):not(.atlas):not(.lounge) footer{margin-top:4px}
 }
 .atlaswrap{overflow:auto;border-radius:18px;border:1px solid var(--line);background:#16324a}
 .atlas{position:relative;min-width:820px;height:460px;background:

@@ -180,7 +180,7 @@ function buildStreets() {
 }
 
 export function openAtlas() {
-  document.body.classList.remove("room");
+  document.body.classList.remove("room", "lounge");
   document.body.classList.add("atlas");
   buildStreets();
   showWorld();
