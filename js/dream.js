@@ -121,6 +121,17 @@ export function endDream() {
 }
 
 export function initDream() {
+  let pillowAt = 0;
+  $("#pillowBtn").onclick = () => {
+    const now = Date.now();
+    if (now < pillowAt) return;
+    pillowAt = now + 8000;
+    S.dreamTokens.m15++;
+    SND.tap();
+    toast("💤 Подушка: <b>+15 минут сна</b>", "dream");
+    hooks.renderDream();
+    save();
+  };
   $("#dreamConvert").onclick = () => {
     const v = +$("#dreamConvert").dataset.v || 0;
     $("#dreamModal").classList.remove("show");

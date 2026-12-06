@@ -19,6 +19,37 @@ const FLOUR = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://
   </g>
 </svg>`)}`;
 
+const DOUGH = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path d="M8 34h48c0 16-10 22-24 22S8 50 8 34z" fill="#e8c98a" stroke="#8a5a28" stroke-width="2.4"/>
+  <ellipse cx="32" cy="34" rx="24" ry="7" fill="#f6e2b4" stroke="#8a5a28" stroke-width="2"/>
+  <ellipse cx="32" cy="30" rx="12" ry="7" fill="#fff6d8">
+    <animate attributeName="rx" values="12;16;11;15;12" dur=".5s" repeatCount="indefinite"/>
+    <animate attributeName="ry" values="7;4;8;5;7" dur=".5s" repeatCount="indefinite"/>
+  </ellipse>
+  <g>
+    <animateTransform attributeName="transform" type="rotate" values="-30 40 14;26 40 14;-30 40 14" dur=".5s" repeatCount="indefinite"/>
+    <line x1="46" y1="4" x2="34" y2="30" stroke="#6b3a22" stroke-width="3" stroke-linecap="round"/>
+    <path d="M26 28c3 5 10 5 14 0M28 32c2 4 8 4 10 0M30 35c1.5 2.5 5 2.5 7 0" fill="none" stroke="#f7f7f7" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+</svg>`)}`;
+
+const CROISSANT = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path d="M8 42c4-18 16-28 30-24 10 3 16 12 18 20-10 2-16-4-22-3-8 1-18 7-26 7z" fill="#f0a23a" stroke="#c46a12" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M16 40c8-10 18-14 28-8" fill="none" stroke="#ffe08a" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="10" cy="38" rx="6" ry="2.4" fill="#a85a18" transform="rotate(-50 10 38)"/>
+  <ellipse cx="54" cy="34" rx="6" ry="2.4" fill="#a85a18" transform="rotate(36 54 34)"/>
+  <rect x="22" y="50" width="5" height="8" rx="2" fill="#a85a18"/>
+  <rect x="36" y="51" width="5" height="8" rx="2" fill="#a85a18"/>
+  <ellipse cx="26" cy="32" rx="3.6" ry="4" fill="#fff"/>
+  <ellipse cx="26.6" cy="33" rx="1.6" ry="2" fill="#2a1710"/>
+  <ellipse cx="40" cy="31" rx="3.6" ry="4" fill="#fff">
+    <animate attributeName="ry" values="4;4;0.4;4;4" keyTimes="0;0.88;0.92;0.96;1" dur="4.2s" repeatCount="indefinite"/>
+  </ellipse>
+  <ellipse cx="40.6" cy="32" rx="1.6" ry="2" fill="#2a1710">
+    <animate attributeName="ry" values="2;2;0.2;2;2" keyTimes="0;0.88;0.92;0.96;1" dur="4.2s" repeatCount="indefinite"/>
+  </ellipse>
+</svg>`)}`;
+
 function emojiSvg(em) {
   const parts = [];
   for (const ch of em) {
@@ -95,7 +126,7 @@ export class Board {
     img.className = "glyph";
     img.alt = "";
     img.draggable = false;
-    img.src = nm === "Мука" ? FLOUR : emojiSvg(em);
+    img.src = nm === "Мука" ? FLOUR : nm === "Тесто" ? DOUGH : nm === "Круассан" ? CROISSANT : emojiSvg(em);
     img.addEventListener("error", () => {
       const fallback = document.createElement("span");
       fallback.className = "glyph";

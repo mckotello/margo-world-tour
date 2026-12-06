@@ -30,8 +30,8 @@
   <button class="iconbtn room" id="roomBtn" title="Зал кафе" aria-label="Кафе"><svg class="cupico" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="22" cy="40" rx="14" ry="3" fill="#e7d3b0"/><path d="M8 14h26v2c0 12-5 18-13 18S8 28 8 16z" fill="#fff8ee" stroke="#6b3a22" stroke-width="2"/><path d="M34 18h3c5 0 8 3 8 7s-3 7-8 7h-3" fill="none" stroke="#6b3a22" stroke-width="2.6" stroke-linecap="round"/><path d="M16 8c0 3 2 3 2 6M23 6c0 3 2 3 2 6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></button>
   <button class="iconbtn" id="mapBtn" title="Карта мира" aria-label="Мир"><svg class="earth" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="earthSea" cx="34%" cy="30%" r="72%"><stop offset="0%" stop-color="#b7f0ff"/><stop offset="40%" stop-color="#1c78d6"/><stop offset="100%" stop-color="#082a6e"/></radialGradient><radialGradient id="earthAir" cx="50%" cy="50%" r="50%"><stop offset="76%" stop-color="#9adfff" stop-opacity="0"/><stop offset="100%" stop-color="#e7fbff"/></radialGradient><clipPath id="earthClip"><circle cx="32" cy="32" r="22"/></clipPath></defs><circle cx="32" cy="32" r="27" fill="#8fd4ff" opacity=".4"/><circle cx="32" cy="32" r="22" fill="url(#earthSea)"/><g clip-path="url(#earthClip)" fill="#67b84a"><path d="M14 16c3 1 5 5 4 9-1 2-3 3-3 6 1 3 0 6-2 7-3 0-5-3-6-6 0-4 2-7 3-10 1-2 2-5 4-6z"/><path d="M15 40c3 0 6 1 7 4 0 3-2 5-5 6-3 0-6-2-6-5 0-3 1-5 4-5z"/><path d="M36 18c4-2 9 0 11 4 1 3-1 5-2 7 2 2 3 5 1 8-2 3-6 3-8 1 0-3 2-4 1-7-1-2-3-3-3-6 0-3 0-5 0-7z"/><path d="M42 42c3 1 6 3 5 6-3 2-7 1-8-2 0-2 1-4 3-4z"/></g><g clip-path="url(#earthClip)" fill="#fff" opacity=".62"><ellipse cx="24" cy="22" rx="7" ry="2.2"/><ellipse cx="42" cy="28" rx="5" ry="1.7"/><ellipse cx="28" cy="38" rx="8" ry="2.1"/></g><ellipse cx="23" cy="20" rx="8" ry="4.5" fill="#fff" opacity=".28"/><circle cx="32" cy="32" r="22" fill="url(#earthAir)"/></svg></button>
   <button class="iconbtn" id="shopBtn" title="Магазин" aria-label="Магазин">🛒</button>
-  <button class="iconbtn" id="moreBtn" title="Колесо, сон и рейтинг" aria-label="Колесо">🎡</button>
-  <button class="iconbtn" id="chatBtn" title="Флудилка" aria-label="Чат">💬</button>
+  <button class="iconbtn" id="moreBtn" title="Колесо и сон" aria-label="Колесо">🎡</button>
+  <button class="iconbtn" id="chatBtn" title="Флудилка" aria-label="Чат"><svg class="lemon" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="27" rx="13" ry="16" fill="#ffe14a" stroke="#d4a800" stroke-width="2" transform="rotate(-16 24 27)"/><ellipse cx="24" cy="27" rx="7" ry="11" fill="#fff6a8" opacity=".7" transform="rotate(-16 24 27)"/><path d="M22 10c1-4 4-6 6-6" fill="none" stroke="#5f9a3a" stroke-width="2" stroke-linecap="round"/><ellipse cx="28" cy="5" rx="3.2" ry="1.8" fill="#6faf42" transform="rotate(20 28 5)"/></svg></button>
   <button class="iconbtn" id="soundBtn" title="Звук">🔊</button>
   <button class="iconbtn" id="restartBtn" title="Новая кухня" aria-label="Новая кухня"><svg class="newhome" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22 24 9l16 13v17H8Z" fill="#fff8ee" stroke="#6b3a22" stroke-width="2" stroke-linejoin="round"/><rect x="20" y="28" width="8" height="11" rx="1" fill="#c46a3a"/><rect x="26" y="3" width="20" height="11" rx="3" fill="#ff4d6d"/><text x="36" y="11.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="7.5" font-weight="700" fill="#fff">NEW</text></svg></button>
 </header>
@@ -87,6 +87,7 @@
       </button>
       <small class="ovenmeta" id="ovenInfo"></small>
     </div>
+    <button class="pillow" id="pillowBtn" title="Получить сон" aria-label="Подушка сна"><svg viewBox="0 0 72 56" aria-hidden="true"><ellipse cx="36" cy="32" rx="30" ry="16" fill="#f4efe6" stroke="#c9b8a0" stroke-width="2"/><ellipse cx="36" cy="30" rx="22" ry="10" fill="#fffaf3"/><path d="M22 24c2-6 8-8 14-6" fill="none" stroke="#d7cbb8" stroke-width="2" stroke-linecap="round"/><text x="50" y="16" font-size="11" fill="#8a6bb5" font-family="Arial">z</text><text x="58" y="10" font-size="8" fill="#b08ad4" font-family="Arial">z</text></svg></button>
     <button class="sellbtn" id="sellBest"><span class="em">💰</span>Продать старшее</button>
   </div>
   <div class="tapstats">
@@ -97,7 +98,7 @@
 </section>
 
 <aside id="right">
-  <div class="panel">
+  <div class="panel wheelpanel">
     <h2>🎡 Колесо фортуны <span class="sub" id="wheelSub">раз в сутки</span></h2>
     <div class="wheelwrap"><div class="ptr"></div><div id="wheelRot"><svg id="wheelSvg" viewBox="0 0 220 220"></svg></div></div>
     <button class="spinbtn" id="spinBtn">Крутить</button>
@@ -110,14 +111,14 @@
     <div class="dreamrow" id="dreamBuy"></div>
     <button class="wake" id="wakeBtn" style="display:none">⏰ Проснуться и конвертировать</button>
   </div>
-  <div class="panel">
+  <div class="panel sideextra">
     <h2>🏅 Рейтинг пекарей <span class="sub">игровое время</span></h2>
     <div class="lbtabs"><button id="lbDay" class="on">День · 10 мин</button><button id="lbWeek">Неделя · 60 мин</button></div>
     <div class="lbtimer" id="lbTimer"></div><div id="lbRows"></div>
     <div class="lbreward">1-е место дня → <b>🥇 Золотая скалка</b> + 500💰<br>1-е место недели → <b>2000💰 + 🏆</b></div>
   </div>
-  <div class="panel battlecard"><h2>⚔️ Битвы шефов</h2><div id="battleBody"></div></div>
-  <div class="panel">
+  <div class="panel battlecard sideextra"><h2>⚔️ Битвы шефов</h2><div id="battleBody"></div></div>
+  <div class="panel sideextra">
     <h2>🗺️ Мировой тур <span class="sub" id="cityCount"></span></h2>
     <button class="linkbtn" id="mapLink">🌐 Карта мира: столицы и города <span class="ar">→</span></button>
     <div class="filters" id="cityFilters"></div>

@@ -26,9 +26,15 @@ export function buildWheel() {
     const am = (i * 45 + 22.5 - 90) * Math.PI / 180;
     const tx = cx + R * 0.66 * Math.cos(am);
     const ty = cy + R * 0.66 * Math.sin(am);
-    h += `<text x="${tx.toFixed(2)}" y="${ty.toFixed(2)}" text-anchor="middle" dominant-baseline="middle" font-size="21" transform="rotate(${i * 45 + 22.5} ${tx.toFixed(2)} ${ty.toFixed(2)})">${w.em}</text>`;
+    h += `<text x="${tx.toFixed(2)}" y="${ty.toFixed(2)}" text-anchor="middle" dominant-baseline="middle" font-size="32" transform="rotate(${i * 45 + 22.5} ${tx.toFixed(2)} ${ty.toFixed(2)})">${w.em}</text>`;
   });
-  h += `<circle cx="110" cy="110" r="23" fill="#3a2417" stroke="#ffc93c" stroke-width="3"/><text x="110" y="112" text-anchor="middle" dominant-baseline="middle" font-size="19">🎡</text>`;
+  for (let i = 0; i < 24; i++) {
+    const a = (i * 15 - 90) * Math.PI / 180;
+    const bx = cx + 108 * Math.cos(a);
+    const by = cy + 108 * Math.sin(a);
+    h += `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="3.4" fill="${i % 2 ? "#ffe08a" : "#fff6ea"}" stroke="#6b3a22" stroke-width="1"/>`;
+  }
+  h += `<circle cx="110" cy="110" r="18" fill="#3a2417" stroke="#ffc93c" stroke-width="4"/><text x="110" y="116" text-anchor="middle" font-size="16" font-family="Unbounded,sans-serif" fill="#ffc93c" font-weight="700">ПЧ</text>`;
   $("#wheelSvg").innerHTML = h;
 }
 
@@ -45,29 +51,28 @@ export function unlockWheel() {
 export function renderWheel() {
   const btn = $("#spinBtn");
   const note = $("#wheelNote");
+  const ready = S.wheelUnlocked && Date.now() >= S.wheelNext && !spinning;
+  $("#wheelRot")?.parentElement?.classList.toggle("ready", ready);
+  if (!btn || !note) return;
   if (!S.wheelUnlocked) {
     btn.disabled = true;
-    btn.textContent = "🔒 Нужно испечь торт 128";
-    note.innerHTML = "Слей первый <b>🍰 торт (128)</b> — колесо появится и будет доступно раз в сутки.";
+    note.innerHTML = "Слей первый <b>🍰 торт (128)</b> — колесо можно крутануть и забрать приз.";
     $("#wheelSub").textContent = "закрыто";
     return;
   }
   const left = S.wheelNext - Date.now();
-  $("#wheelSub").textContent = "раз в сутки";
+  $("#wheelSub").textContent = "крутани пальцем";
   if (spinning) {
     btn.disabled = true;
-    btn.textContent = "Крутится…";
     note.textContent = "Удача уже в пути…";
     return;
   }
   if (left > 0) {
     btn.disabled = true;
-    btn.textContent = "⏳ " + mmss(left);
-    note.innerHTML = "Следующее вращение через <b>" + mmss(left) + "</b>. Призы: монеты, блюда, бусты и 💤 СОН.";
+    note.innerHTML = "Приз снова через <b>" + mmss(left) + "</b>. Колесо можно крутить просто так.";
   } else {
     btn.disabled = false;
-    btn.textContent = "🎡 Крутить колесо!";
-    note.innerHTML = "Доступно <b>бесплатное вращение</b>. Можно выиграть 💤 СОН на 15 или 60 минут!";
+    note.innerHTML = "Крутани колесо пальцем. Приз — раз в сутки.";
   }
 }
 
@@ -89,7 +94,9 @@ function spin() {
   const i = pickWheel();
   const target = wheelRot + 360 * 4 + (((360 - (i * 45 + 22.5)) - (wheelRot % 360)) + 360) % 360;
   wheelRot = target;
-  $("#wheelRot").style.transform = `rotate(${target}deg)`;
+  const rot = $("#wheelRot");
+  rot.style.transition = "";
+  requestAnimationFrame(() => { rot.style.transform = `rotate(${target}deg)`; });
   let n = 0;
   const tickLoop = () => {
     if (!spinning) return;
@@ -166,8 +173,61 @@ function applyPrize(w) {
   hooks.renderDream();
 }
 
+function coast(dir) {
+  const rot = $("#wheelRot");
+  wheelRot += 360 * 2 * (dir < 0 ? -1 : 1);
+  rot.style.transition = "";
+  requestAnimationFrame(() => { rot.style.transform = `rotate(${wheelRot}deg)`; });
+}
+
+function bindFlick() {
+  const wrap = $("#wheelRot").parentElement;
+  let last = 0;
+  let vel = 0;
+  let down = false;
+  const ang = (e) => {
+    const r = wrap.getBoundingClientRect();
+    return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
+  };
+  wrap.addEventListener("pointerdown", (e) => {
+    if (spinning) return;
+    down = true;
+    vel = 0;
+    last = ang(e);
+    try { wrap.setPointerCapture(e.pointerId); } catch { /* жест без захвата всё равно крутит колесо */ }
+    $("#wheelRot").style.transition = "none";
+  });
+  wrap.addEventListener("pointermove", (e) => {
+    if (!down) return;
+    const a = ang(e);
+    let d = a - last;
+    if (d > 180) d -= 360;
+    if (d < -180) d += 360;
+    vel = d;
+    last = a;
+    wheelRot += d;
+    $("#wheelRot").style.transform = `rotate(${wheelRot}deg)`;
+  });
+  const release = () => {
+    if (!down) return;
+    down = false;
+    if (Math.abs(vel) < 3) {
+      $("#wheelRot").style.transition = "";
+      return;
+    }
+    if (S.wheelUnlocked && Date.now() >= S.wheelNext) spin();
+    else {
+      coast(vel);
+      if (!S.wheelUnlocked) toast("Сначала испеки <b>торт 128</b> — тогда кручение принесёт приз", "gold");
+    }
+  };
+  wrap.addEventListener("pointerup", release);
+  wrap.addEventListener("pointercancel", release);
+}
+
 export function initWheel() {
   $("#spinBtn").onclick = spin;
+  bindFlick();
   $("#prizeOk").onclick = () => $("#prizeModal").classList.remove("show");
 }
 
