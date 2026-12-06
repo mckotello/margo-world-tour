@@ -8,32 +8,32 @@ import { travel } from "./cities.js";
 import { $, fmt } from "./util.js";
 
 const PINS = [
-  { id: "wa", x: 9, y: 26 },
-  { id: "ca", x: 9, y: 44 },
-  { id: "mi", x: 18, y: 28 },
-  { id: "ny", x: 28, y: 28 },
-  { id: "il", x: 18, y: 44 },
-  { id: "pa", x: 28, y: 44 },
-  { id: "tx", x: 9, y: 60 },
-  { id: "oh", x: 18, y: 60 },
-  { id: "fl", x: 28, y: 60 },
-  { id: "ga", x: 22, y: 72 },
-  { id: "lon", x: 40, y: 26, cap: true },
-  { id: "ams", x: 48, y: 18, cap: true },
-  { id: "spb", x: 62, y: 16 },
-  { id: "waw", x: 56, y: 28, cap: true },
-  { id: "msk", x: 66, y: 28, cap: true },
-  { id: "ber", x: 48, y: 34, cap: true },
-  { id: "par", x: 40, y: 42, cap: true },
-  { id: "home", x: 58, y: 42 },
-  { id: "bcn", x: 40, y: 56 },
-  { id: "rom", x: 50, y: 52, cap: true },
-  { id: "ath", x: 58, y: 58, cap: true },
-  { id: "del", x: 70, y: 52, cap: true },
-  { id: "pek", x: 78, y: 32, cap: true },
-  { id: "sha", x: 78, y: 48 },
-  { id: "sel", x: 88, y: 30, cap: true },
-  { id: "tok", x: 90, y: 46, cap: true },
+  { id: "wa", x: 13.5, y: 22.0, up: true },
+  { id: "ca", x: 14.2, y: 31.5 },
+  { id: "tx", x: 20.5, y: 35.5 },
+  { id: "mi", x: 24.8, y: 23.5, up: true },
+  { id: "il", x: 22.6, y: 28.2 },
+  { id: "oh", x: 27.4, y: 27.0, up: true },
+  { id: "ga", x: 25.0, y: 33.5 },
+  { id: "ny", x: 31.6, y: 24.6, cap: true, up: true },
+  { id: "pa", x: 33.4, y: 29.2, label: "Пенсильв." },
+  { id: "fl", x: 28.8, y: 37.2 },
+  { id: "home", x: 41.2, y: 20.5, label: "Пекарня", up: true },
+  { id: "lon", x: 48.6, y: 21.6, cap: true },
+  { id: "ams", x: 51.8, y: 18.2, cap: true, up: true },
+  { id: "par", x: 49.2, y: 25.2, cap: true },
+  { id: "bcn", x: 47.6, y: 29.0 },
+  { id: "ber", x: 54.2, y: 19.0, cap: true, up: true },
+  { id: "waw", x: 56.8, y: 22.8, cap: true },
+  { id: "rom", x: 53.0, y: 28.4, cap: true },
+  { id: "spb", x: 58.8, y: 14.6, label: "Петербург", up: true },
+  { id: "msk", x: 62.4, y: 18.6, cap: true },
+  { id: "ath", x: 57.6, y: 31.2, cap: true },
+  { id: "del", x: 71.6, y: 35.2, cap: true },
+  { id: "pek", x: 81.6, y: 26.4, cap: true, up: true },
+  { id: "sel", x: 87.2, y: 27.2, cap: true },
+  { id: "sha", x: 84.0, y: 34.2 },
+  { id: "tok", x: 90.6, y: 30.2, cap: true, up: true },
 ];
 
 const SPOTS = [
@@ -68,7 +68,7 @@ function buildPins() {
     if (i < 0) continue;
     const c = CITIES[i];
     const wrap = document.createElement("span");
-    wrap.className = "pinwrap";
+    wrap.className = "pinwrap" + (pin.up ? " up" : "");
     wrap.style.left = pin.x + "%";
     wrap.style.top = pin.y + "%";
     const b = document.createElement("button");
@@ -79,7 +79,7 @@ function buildPins() {
     b.onclick = () => openCity(i);
     const name = document.createElement("span");
     name.className = "nm";
-    name.textContent = c.name;
+    name.textContent = pin.label || c.name;
     wrap.append(b, name);
     host.appendChild(wrap);
   }
@@ -114,7 +114,7 @@ function showWorld() {
   $("#worldPane").hidden = false;
   $("#cityPane").hidden = true;
   $("#spotCard").hidden = true;
-  $("#mapTitle").textContent = "🗺️ Карта мира";
+  $("#mapTitle").textContent = "🌐 Карта мира";
   $("#mapBack").textContent = "← На кухню";
   renderMap();
 }

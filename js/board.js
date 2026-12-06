@@ -7,23 +7,19 @@ import { fmt, nextId, ri } from "./util.js";
 
 const VECT = { up: [-1, 0], down: [1, 0], left: [0, -1], right: [0, 1] };
 
-const GRAINS = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <g>
-    <ellipse cx="16" cy="20" rx="4.2" ry="8" fill="#fff6df" transform="rotate(-32 16 20)"/>
-    <ellipse cx="28" cy="16" rx="4" ry="7.4" fill="#f0ddb0" transform="rotate(18 28 16)"/>
-    <ellipse cx="40" cy="22" rx="4.2" ry="8" fill="#fff6df" transform="rotate(-14 40 22)"/>
-    <ellipse cx="50" cy="18" rx="3.6" ry="7" fill="#e7d29a" transform="rotate(24 50 18)"/>
-    <ellipse cx="22" cy="34" rx="4.4" ry="8.2" fill="#fff1cc" transform="rotate(12 22 34)"/>
-    <ellipse cx="34" cy="32" rx="4" ry="7.6" fill="#f3e2b4" transform="rotate(-26 34 32)"/>
-    <ellipse cx="46" cy="36" rx="4.2" ry="8" fill="#fff6df" transform="rotate(8 46 36)"/>
-    <ellipse cx="18" cy="48" rx="3.8" ry="7.2" fill="#e7d29a" transform="rotate(-18 18 48)"/>
-    <ellipse cx="32" cy="48" rx="4.2" ry="8" fill="#fff6df" transform="rotate(20 32 48)"/>
-    <ellipse cx="46" cy="50" rx="3.8" ry="7" fill="#f0ddb0" transform="rotate(-8 46 50)"/>
+const FLOUR = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g fill="#fff">
+    <ellipse cx="32" cy="46" rx="18" ry="7" fill="#f7f4ee"/>
+    <path d="M16 46c1-8 6-14 16-18 8 2 14 8 16 18" fill="#fff"/>
+    <circle cx="24" cy="36" r="5.5"/><circle cx="33" cy="32" r="6.5"/><circle cx="41" cy="38" r="5"/>
+    <circle cx="28" cy="42" r="4"/><circle cx="37" cy="44" r="3.6"/>
+    <circle cx="14" cy="30" r="1.5"/><circle cx="20" cy="22" r="1.3"/><circle cx="30" cy="16" r="1.4"/>
+    <circle cx="42" cy="18" r="1.2"/><circle cx="50" cy="26" r="1.5"/><circle cx="52" cy="36" r="1.2"/>
+    <circle cx="12" cy="40" r="1.3"/><circle cx="18" cy="14" r="1"/><circle cx="46" cy="14" r="1.1"/>
   </g>
 </svg>`)}`;
 
 function emojiSvg(em) {
-  if (em === "🍚") return GRAINS;
   const parts = [];
   for (const ch of em) {
     const cp = ch.codePointAt(0);
@@ -99,7 +95,7 @@ export class Board {
     img.className = "glyph";
     img.alt = "";
     img.draggable = false;
-    img.src = emojiSvg(em);
+    img.src = nm === "Мука" ? FLOUR : emojiSvg(em);
     img.addEventListener("error", () => {
       const fallback = document.createElement("span");
       fallback.className = "glyph";
