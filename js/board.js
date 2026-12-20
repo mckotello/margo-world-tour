@@ -1,9 +1,11 @@
-import { SND } from "./audio.js";
+﻿import { SND } from "./audio.js";
 import { dreamOn, homeInfo, sellPrice, tileInfo } from "./economy.js";
 import { hooks } from "./hooks.js";
 import { S, save } from "./state.js";
 import { toast } from "./toast.js";
 import { fmt, nextId, ri } from "./util.js";
+import { burst, stars } from "./effects.js";
+const ICON_BASE = "assets/icons/output";
 
 const VECT = { up: [-1, 0], down: [1, 0], left: [0, -1], right: [0, 1] };
 
@@ -148,7 +150,7 @@ export class Board {
     img.style.animationDelay = ((t.r * 4 + t.c) * 0.17) + "s";
     img.alt = "";
     img.draggable = false;
-    img.src = nm === "Мука" ? FLOUR : nm === "Тесто" ? DOUGH : nm === "Круассан" ? CROISSANT : emojiSvg(em);
+    img.src = `${ICON_BASE}/v${t.v}.svg`;
     img.addEventListener("error", () => {
       const fallback = document.createElement("span");
       fallback.className = "glyph";
@@ -211,9 +213,47 @@ export class Board {
     void into.el.offsetWidth;
     into.el.classList.add("pop");
     this.score += into.v;
+
+    // Juice: star particles at merge position
+    const r = into.el.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height / 2;
+    stars(cx, cy, into.v >= 256 ? "#ffc93c" : "#fff3dc", into.v >= 512 ? 14 : 8);
+
+    // Juice: spring scale bounce (pomp on merge)
+    this.springPop(into.el);
+
+    // Juice: Telegram WebApp haptic feedback
+    this.haptic(into.v);
+
     if (this.opts.onMerge) this.opts.onMerge(into.v, into.el);
     if (this.opts.onGain) this.opts.onGain(into.v);
   }
+
+  springPop(el) {
+    let start = performance.now();
+    const duration = 260;
+    const animate = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const scale = 1 + (1 - Math.pow(1 - t, 3)) * 0.35 * Math.sin(t * Math.PI * 2.2);
+      const settled = 1 + (scale - 1) * Math.exp(-t * 6);
+      el.style.transform = el.style.transform.replace(/scale\([^)]*\)/, "") + ` scale(${settled})`;
+      if (t < 1) requestAnimationFrame(animate);
+      else el.style.transform = el.style.transform.replace(/scale\([^)]*\)/, "");
+    };
+    requestAnimationFrame(animate);
+  }
+
+  haptic(v) {
+    try {
+      const tg = window.Telegram?.WebApp?.HapticFeedback;
+      if (!tg) return;
+      if (v >= 2048) tg.impactOccurred("heavy");
+      else if (v >= 512) tg.impactOccurred("medium");
+      else tg.impactOccurred("light");
+    } catch (e) { /* TWA not available */ }
+  }
+
 
   move(dir) {
     if (this.animating || this.over) return false;
@@ -443,3 +483,5 @@ export function simMove(vals, dir) {
   const corner = Math.max(g[0][0], g[0][3], g[3][0], g[3][3]);
   return { moved, score: gain * 2 + empt * 30 + (corner === mx ? 40 : 0) };
 }
+
+

@@ -17,7 +17,7 @@ export function createState() {
     bots: { tapBot: 0, mergeBot: 0 }, botOn: { tapBot: true, mergeBot: true },
     ward: { apron: false, hat: false, gloves: false, pin: false },
     eq: { apron: false, hat: false, gloves: false, pin: false },
-    totalMerges: 0, cakesSold: 0, adsWatched: 0, spins: 0,
+    totalMerges: 0, cakesSold: 0, adsWatched: 0, spins: 0, rescueUsed: false,
     taps: 0, tapLevel: 1, ovenProgress: 0, ovenCharge: false, ovenCd: 0, lastMerge: 2, discovered: {},
     millT: 0, botT: 0, tips: 0, roomLog: [],
     wheelUnlocked: false, wheelNext: 0, boostEnd: 0,

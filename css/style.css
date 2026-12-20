@@ -538,3 +538,46 @@ footer button{background:none;border:none;color:var(--danger);font-size:11px;cur
 .cupbar i{display:block;height:100%;background:linear-gradient(90deg,var(--caramel),var(--gold))}
 #cupPanel .collect{margin-top:8px}
 @media (prefers-reduced-motion:reduce){.blob,.adstage .em,.tbl .guest,.tile .glyph{animation:none}.boardwrap.shake{animation:none}#wheelRot{transition-duration:1.2s}}
+
+/* ================= TASKS ================= */
+.tasksview{display:none}
+.tasksview .tasksheader{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.tasksview .tasksheader h2{font-family:'Unbounded';font-size:20px;color:var(--gold);margin:0}
+.tasksview .tasksheader .badge{font-size:11px;padding:3px 8px;border-radius:999px;background:rgba(255,201,60,.2);color:var(--gold);border:1px solid rgba(255,201,60,.4);font-weight:700}
+.taskrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.16);margin-bottom:8px;transition:.15s}
+.taskrow.ready{border-color:var(--gold);background:linear-gradient(90deg,rgba(255,201,60,.16),rgba(232,145,45,.08))}
+.taskrow.done{opacity:.55;border-color:rgba(125,201,94,.3)}
+.taskem{font-size:26px;width:40px;text-align:center;flex:none}
+.taskinfo{flex:1;min-width:0}
+.tasktitle{font-weight:700;font-size:13px;color:var(--cream)}
+.taskdesc{font-size:10.5px;color:var(--cream-dim);line-height:1.3}
+.taskprogress{display:flex;align-items:center;gap:8px;width:170px}
+.taskbar{flex:1;height:8px;border-radius:99px;background:rgba(0,0,0,.4);overflow:hidden}
+.taskbar i{display:block;height:100%;background:linear-gradient(90deg,var(--caramel),var(--gold));transition:width .3s}
+.taskcount{font-size:10px;font-weight:700;color:var(--cream-dim);min-width:40px;text-align:right}
+.taskbtn{padding:6px 12px;border-radius:10px;border:none;cursor:pointer;font-family:'Rubik';font-weight:700;font-size:11px;
+  background:linear-gradient(90deg,var(--gold),var(--caramel));color:#2a1005;transition:.15s}
+.taskbtn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.1)}
+.taskbtn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.taskreward{font-size:11px;font-weight:700;color:var(--gold);min-width:56px;text-align:right}
+.claimall{width:100%;margin-top:10px;padding:12px;border-radius:14px;border:none;cursor:pointer;font-family:'Unbounded';font-weight:700;font-size:14px;
+  background:linear-gradient(90deg,var(--pistachio),var(--mint),var(--gold));color:#06202c;box-shadow:0 8px 22px rgba(125,201,94,.35);transition:.15s;display:none}
+.claimall:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.08)}
+.claimall:disabled{opacity:.5;cursor:not-allowed}
+
+/* ================= PUSH NOTIFICATIONS ================= */
+.push{position:fixed;right:16px;bottom:16px;z-index:200;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;
+  background:linear-gradient(145deg,#4a2c1a,#3a2417);border:1px solid var(--caramel);box-shadow:0 12px 32px rgba(0,0,0,.6);
+  min-width:260px;max-width:340px;animation:pushIn .3s cubic-bezier(.34,1.56,.64,1);transform:translateX(120%);opacity:0}
+.push.show{transform:translateX(0);opacity:1}
+.push.out{animation:pushOut .3s ease forwards}
+@keyframes pushIn{to{transform:translateX(0);opacity:1}}
+@keyframes pushOut{to{transform:translateX(120%);opacity:0}}
+body.dream .push{border-color:var(--violet);background:linear-gradient(145deg,#2e2160,#241a4d)}
+.pushem{font-size:24px;flex:none}
+.pushbody{flex:1;min-width:0}
+.pushtitle{font-weight:700;font-size:13px;color:var(--gold)}
+.pushtext{font-size:11px;color:var(--cream-dim);line-height:1.35;margin-top:2px}
+.pushbtn{padding:6px 12px;border-radius:10px;border:none;cursor:pointer;font-family:'Rubik';font-weight:700;font-size:11px;
+  background:linear-gradient(90deg,var(--pistachio),var(--mint));color:#06202c;transition:.15s}
+.pushbtn:hover{transform:translateY(-1px);filter:brightness(1.1)}

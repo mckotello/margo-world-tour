@@ -1,4 +1,4 @@
-import { S } from "./state.js";
+﻿import { S } from "./state.js";
 import { $, REDUCED, ri, rnd } from "./util.js";
 
 const fx = $("#fx");
@@ -37,6 +37,21 @@ export function confetti(n = 120) {
     });
   }
 }
+
+export function stars(x, y, color = "#ffc93c", n = 10) {
+  if (REDUCED) n = Math.min(n, 5);
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * 6.28 + rnd(-0.3, 0.3);
+    const s = rnd(1.5, 5);
+    parts.push({
+      x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 1,
+      life: rnd(0.6, 1.1), age: 0, size: rnd(4, 9), color,
+      g: 0.08, shape: "star",
+      points: 5, rot: rnd(0, 6.28), vr: rnd(-0.3, 0.3),
+    });
+  }
+}
+
 
 export function coinBurst(el) {
   if (!el) return;
@@ -77,6 +92,26 @@ let starT = 0;
       p.rot += p.vr;
       fctx.rotate(p.rot);
       fctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+      fctx.restore();
+    } else if (p.shape === "star") {
+      fctx.save();
+      fctx.translate(p.x, p.y);
+      p.rot += p.vr;
+      fctx.rotate(p.rot);
+      const spikes = p.points || 5;
+      const outer = p.size / 2;
+      const inner = p.size / 4;
+      fctx.beginPath();
+      for (let k = 0; k < spikes * 2; k++) {
+        const rad = k % 2 === 0 ? outer : inner;
+        const angle = (k * Math.PI) / spikes;
+        const px = Math.cos(angle) * rad;
+        const py = Math.sin(angle) * rad;
+        if (k === 0) fctx.moveTo(px, py);
+        else fctx.lineTo(px, py);
+      }
+      fctx.closePath();
+      fctx.fill();
       fctx.restore();
     } else {
       fctx.beginPath();

@@ -1,4 +1,4 @@
-import { audio, SND } from "./audio.js";
+﻿import { audio, SND, resetCombo, comboCount } from "./audio.js";
 import { TAPS_PER_LEVEL, WARD } from "./data.js";
 import {
   boostOn, dreamOn, gearMult, incomePerSec, logRoom, ovenNeed, tapBaseValue, tileInfo,
@@ -19,6 +19,11 @@ export function onMainMerge(v, el) {
   const main = runtime.main;
   S.totalMerges++;
   SND.merge(v);
+  SND.combo(v);
+  if (comboCount >= 2 && comboCount % 2 === 0) {
+    toast(`🔥 Комбо x${comboCount}! ${tileInfo(v)[0]} <b>${tileInfo(v)[1]}</b>`, "gold");
+  }
+
   const r = el.getBoundingClientRect();
   burst(r.left + r.width / 2, r.top + r.height / 2, ["#ffc93c", "#ff4d6d", "#e8912d", "#fff3dc"], v >= 256 ? 22 : 10, v >= 256 ? 5 : 3);
   if (v >= 512 && !REDUCED) {
@@ -62,9 +67,36 @@ export function onMainGain(g) {
 }
 
 export function showOver() {
+  // Правило 1 хода: эмоциональное спасение — один шанс избежать проигрыша
+  if (!S.rescueUsed) {
+    S.rescueUsed = true;
+    save();
+    $("#rescueModal").classList.add("show");
+    return;
+  }
   SND.lose();
   $("#overScore").textContent = fmt(runtime.main.score);
   $("#overModal").classList.add("show");
+}
+
+export function useRescue() {
+  const main = runtime.main;
+  $("#rescueModal").classList.remove("show");
+  const tiles = main.tiles.filter((t) => !t.dead);
+  if (tiles.length) {
+    const oldest = tiles.sort((a, b) => b.v - a.v)[0];
+    main.grid[oldest.r][oldest.c] = null;
+    main.tiles = main.tiles.filter((t) => t !== oldest);
+    oldest.el.remove();
+    main.spawn();
+    main.animating = false;
+    main.over = false;
+    toast("🆘 Спасено! Используй последний ход мудро.", "green");
+    SND.charge();
+  }
+  renderOven();
+  renderTapStats();
+  save();
 }
 
 export function newKitchen() {
@@ -157,7 +189,8 @@ export function renderOven() {
     cl.innerHTML = `⚡ Печь заряжена: следующая выпечка — <b>${tileInfo(Math.min(4096, S.lastMerge))[0]} ${tileInfo(Math.min(4096, S.lastMerge))[1]}</b>`;
   } else if (S.ovenCd > 0) {
     cl.className = "chargeline cd";
-    cl.innerHTML = `⏳ Остывание: ещё <b>${S.ovenCd}</b> тапов — колоски 🌾. Слей новый ранг, чтобы зарядить печь снова`;
+    cl.innerHTML = `⏳ Остывание: ещё <b>${S.ovenCd}</b> тапов — колоски 🌾. <br>
+      <button class="mbtn" style="margin-top:6px;padding:6px 12px;font-size:11px" onclick="helpFriend()">🤖 Попросить друга помочь — сбросить таймер</button>`;
   } else {
     cl.className = "chargeline";
     cl.innerHTML = `Печь даёт ${tileInfo(tapBaseValue())[0]} <b>${tileInfo(tapBaseValue())[1]}</b>. Слей <b>новый ранг</b> — и печь выдаст его же тапом`;
@@ -278,3 +311,20 @@ hooks.registerTap = registerTap;
 hooks.ovenTrySpawn = ovenTrySpawn;
 hooks.onMainMerge = onMainMerge;
 hooks.onMainGain = onMainGain;
+
+window.useRescue = useRescue;
+
+
+export function helpFriend() {
+  // Виральная петля «Помощь друга»: вместо рефералки — блокировка прогресса
+  if (S.ovenCd > 0) {
+    S.ovenCd = 0;
+    SND.coin();
+    toast("🤝 Друг помог! Таймер печи сброшен мгновенно.", "green");
+    const link = location.origin + location.pathname + "?help=1&from=" + encodeURIComponent(S.playerName || "друг");
+    toast("Ссылка для друга: " + link, "gold");
+    save();
+    renderOven();
+  }
+}
+window.helpFriend = helpFriend;

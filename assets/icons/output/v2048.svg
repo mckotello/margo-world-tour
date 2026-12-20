@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g2048" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e5e7eb"/><stop offset="100%" stop-color="#9ca3af"/></linearGradient>
+  </defs>
+  <rect x="8" y="8" width="48" height="48" rx="6" fill="none" stroke="#1a0c06" stroke-width="4"/>
+  <rect x="12" y="12" width="40" height="40" rx="4" fill="url(#g2048)"/>
+  <path d="M18 18 L46 46 M46 18 L18 46" stroke="#1a0c06" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="22" cy="22" rx="4" ry="3" fill="rgba(255,255,255,.5)"/>
+  <ellipse cx="42" cy="42" rx="4" ry="3" fill="rgba(0,0,0,.15)"/>
+  <path d="M20 44 Q32 38 44 44" fill="none" stroke="#1a0c06" stroke-width="3" stroke-linecap="round"/>
+  <text x="32" y="40" font-family="Arial" font-size="10" font-weight="700" fill="#1a0c06" text-anchor="middle">🥈</text>
+</svg>

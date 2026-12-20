@@ -1,4 +1,4 @@
-import { audio } from "./audio.js";
+﻿import { audio } from "./audio.js";
 import { initAds } from "./ads.js";
 import { initBattle, renderBattle } from "./battle.js";
 import { Board } from "./board.js";
@@ -10,6 +10,8 @@ import { initHud, onMainGain, onMainMerge, renderCoins, renderHero, renderOven, 
 import { initInput } from "./input.js";
 import { initLeaderboard, renderLB } from "./leaderboard.js";
 import { initLounge, renderLounge } from "./lounge.js";
+import { initTasks, renderTasks, registerTaskHooks } from "./ui/tasks.js";\nimport { initPush } from "./ui/push.js";
+import { initTasks, renderTasks, registerTaskHooks } from "./ui/tasks.js";\nimport { initPush } from "./ui/push.js";
 import { startLoop } from "./loop.js";
 import { initModals } from "./modals.js";
 import { initDream, endDream, renderDream } from "./dream.js";
@@ -34,6 +36,7 @@ function renderAll() {
   renderDream();
   renderRoom();
   renderLounge();
+  renderTasks();
   updateAfford();
 }
 
@@ -61,6 +64,9 @@ initModals();
 initInput();
 initWorldMap();
 initLounge();
+initTasks();
+registerTaskHooks(hooks);
+  initPush();
 
 buildWheel();
 buildShops();
@@ -70,6 +76,42 @@ if (dreamOn()) {
   document.body.classList.add("dream");
   if (Date.now() >= S.dream.end) endDream();
 }
+
+  // Tasks tab switching
+  $("#tasksBtn").onclick = () => {
+    document.body.classList.remove("room","atlas","lounge","tasks");
+    document.body.classList.add("tasks");
+    $("#app").style.display = "none";
+    $("#roomView").style.display = "none";
+    $("#mapView").style.display = "none";
+    $("#loungeView").style.display = "none";
+    $("#tasksView").style.display = "block";
+    renderTasks();
+  };
+  $("#tasksBack").onclick = () => {
+    document.body.classList.remove("tasks");
+    $("#app").style.display = "";
+    $("#tasksView").style.display = "none";
+    renderAll();
+  };
+
+  // Tasks tab switching
+  $("#tasksBtn").onclick = () => {
+    document.body.classList.remove("room","atlas","lounge","tasks");
+    document.body.classList.add("tasks");
+    $("#app").style.display = "none";
+    $("#roomView").style.display = "none";
+    $("#mapView").style.display = "none";
+    $("#loungeView").style.display = "none";
+    $("#tasksView").style.display = "block";
+    renderTasks();
+  };
+  $("#tasksBack").onclick = () => {
+    document.body.classList.remove("tasks");
+    $("#app").style.display = "";
+    $("#tasksView").style.display = "none";
+    renderAll();
+  };
 
 addEventListener("resize", () => {
   fxSize();
@@ -101,3 +143,4 @@ addEventListener("pointerdown", audio, { once: true });
 
 setTimeout(() => toast("Свайпай доску, тапай печь 🔥 (или пробел). Новый ранг заряжает печь на крупную выпечку ⚡", "green"), 400);
 startLoop();
+

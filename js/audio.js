@@ -64,6 +64,12 @@ function slide(from, to, dur, type = "sine", vol = 0.14, delay = 0) {
 }
 
 function pop(freq, delay = 0) {
+export
+
+let comboCount = 0;
+let comboTimer = null;
+export function resetCombo() { comboCount = 0; }
+
   noise(0.045, 0.05, delay, freq, "highpass");
   tone(freq, 0.07, "sine", 0.14, delay, freq * 0.55);
 }
@@ -98,6 +104,25 @@ export const SND = {
       slide(280, 1680, 0.32, "sine", 0.1, 0.2);
     }
   },
+  combo: (v) => {
+    comboCount++;
+    if (comboTimer) clearTimeout(comboTimer);
+    comboTimer = setTimeout(resetCombo, 900);
+    const rank = Math.min(13, Math.log2(v) || 1);
+    const base = 260 + rank * 40 + comboCount * 55; // pitch rises with combo
+    pop(base, 0.02);
+    tone(base * 1.5, 0.08, "square", 0.1, 0.05, base * 0.6);
+    if (comboCount >= 3) {
+      tone(base * 2, 0.1, "sine", 0.08, 0.1);
+      noise(0.06, 0.05, 0.12, 3000, "highpass");
+    }
+    if (comboCount >= 5) {
+      [base * 1.2, base * 1.5, base * 2, base * 2.5].forEach((f, i) =>
+        tone(f, 0.08, "square", 0.06, i * 0.05)
+      );
+    }
+  },
+
   auto: () => {
     tone(520, 0.06, "square", 0.06);
     tone(340, 0.08, "square", 0.05, 0.08);
